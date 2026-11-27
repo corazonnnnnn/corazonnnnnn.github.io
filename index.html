@@ -3198,22 +3198,16 @@
 
 
 
-            const {
-                error
-            } =
-                await clienteSupabase
-
-                    .from("mensajes")
-
-                    .insert([
-                        {
-                            nombre:
-                                nombre,
-
-                            mensaje:
-                                mensaje
-                        }
-                    ]);
+            const { data, error } =
+    await clienteSupabase.functions.invoke(
+        "registrar-mensaje",
+        {
+            body: {
+                nombre: nombre,
+                mensaje: mensaje
+            }
+        }
+    );
 
 
 
