@@ -3,1083 +3,751 @@
 
 <head>
 
-    <meta charset="UTF-8">
+<meta charset="UTF-8">
 
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
 
-    <title>archivos locales — corazón</title>
+<title>archivos locales — corazón</title>
 
-    <link
-        rel="icon"
-        type="image/svg+xml"
-        href="favicon.svg"
-    >
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 
-    <style>
+<style>
 
-        :root {
+/* ===================================== */
+/* COLORES                               */
+/* ===================================== */
 
-            --azul-fondo: #c5d2de;
-            --azul-suave: #a6b7c7;
-            --azul-medio: #879eb3;
-            --azul-oscuro: #4b607d;
+:root {
+    --azul-fondo: #c5d2de;
+    --azul-suave: #a6b7c7;
+    --azul-medio: #879eb3;
+    --azul-oscuro: #4b607d;
 
-            --crema: #f5edde;
-            --beige: #eadfce;
-            --blanco: #fcfaf6;
+    --crema: #f5edde;
+    --beige: #eadfce;
+    --blanco: #fcfaf6;
 
-            --rosa: #d8a1a9;
-            --rosa-suave: #edd4d7;
+    --rosa: #d8a1a9;
+    --rosa-suave: #edd4d7;
 
-            --verde: #8d9a78;
+    --verde: #8d9a78;
 
-            --texto: #2e3440;
+    --texto: #2e3440;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+
+    min-height: 100vh;
+
+    color: var(--texto);
+
+    font-family: "Times New Roman", Times, serif;
+
+    background-color: var(--beige);
+
+    background-image: url("fondo-floral.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+    padding: 25px 15px 50px;
+}
+
+/* ===================================== */
+/* PÁGINA                                */
+/* ===================================== */
+
+.pagina {
+    width: min(1250px, 100%);
+
+    margin: 0 auto;
+
+    background: rgba(234,223,206,0.96);
+
+    border: 1px solid var(--azul-medio);
+
+    box-shadow:
+        0 4px 18px rgba(75,96,125,0.20);
+
+    position: relative;
+
+    padding: 35px 38px 45px;
+}
+
+.pagina::before {
+    content: "";
+
+    position: absolute;
+
+    inset: 8px;
+
+    border:
+        2px solid rgba(75,96,125,0.18);
+
+    pointer-events: none;
+}
+
+.pagina::after {
+    content: "";
+
+    position: absolute;
+
+    inset: 15px;
+
+    border:
+        1px dotted rgba(216,161,169,0.32);
+
+    pointer-events: none;
+}
+
+.contenido {
+    position: relative;
+    z-index: 2;
+}
+
+/* ===================================== */
+/* ENCABEZADO                            */
+/* ===================================== */
+
+.header {
+    display: flex;
+
+    justify-content: space-between;
+
+    gap: 25px;
+
+    align-items: flex-start;
+
+    padding-bottom: 22px;
+
+    border-bottom:
+        3px solid var(--azul-oscuro);
+}
+
+.titulo {
+    margin: 0;
+
+    color: var(--azul-oscuro);
+
+    font-size: clamp(28px, 5vw, 48px);
+
+    letter-spacing: 2px;
+
+    line-height: 1;
+}
+
+.subtitulo {
+    margin-top: 9px;
+
+    color: var(--verde);
+
+    font-family: "Courier New", monospace;
+
+    font-size: 11px;
+
+    letter-spacing: 1px;
+}
+
+.volver {
+    color: var(--azul-oscuro);
+
+    font-family: "Courier New", monospace;
+
+    font-size: 11px;
+
+    text-decoration: none;
+
+    border: 1px solid var(--azul-medio);
+
+    background: rgba(245,237,222,0.70);
+
+    padding: 7px 10px;
+
+    white-space: nowrap;
+}
+
+.volver:hover {
+    color: var(--rosa);
+}
+
+/* ===================================== */
+/* NAVEGACIÓN                            */
+/* ===================================== */
+
+.nav {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+    margin: 20px 0 35px;
+}
+
+.nav a {
+    color: var(--azul-oscuro);
+
+    font-family: "Courier New", monospace;
+
+    font-size: 11px;
+
+    text-decoration: none;
+
+    padding: 6px 9px;
+
+    border: 1px solid var(--azul-medio);
+
+    background: rgba(245,237,222,0.65);
+}
+
+.nav a:hover {
+    background: var(--rosa-suave);
+
+    color: var(--azul-oscuro);
+}
+
+/* ===================================== */
+/* SECCIONES                             */
+/* ===================================== */
+
+.seccion {
+    margin-top: 40px;
+
+    scroll-margin-top: 20px;
+}
+
+.seccion-cabecera {
+    margin-bottom: 17px;
+}
+
+.seccion-titulo {
+    margin: 0;
+
+    color: var(--azul-oscuro);
+
+    font-size: 22px;
+
+    letter-spacing: 1px;
+}
+
+.seccion-titulo::after {
+    content: " ♡";
+
+    color: var(--rosa);
+
+    font-size: 17px;
+}
+
+.seccion-subtitulo {
+    margin-top: 5px;
+
+    color: #68717c;
+
+    font-family: "Courier New", monospace;
+
+    font-size: 10px;
+
+    line-height: 1.5;
+}
+
+.separador {
+    margin-top: 38px;
+
+    border: 0;
+
+    border-top:
+        1px dotted rgba(75,96,125,0.42);
+}
+
+/* ===================================== */
+/* FOTOS                                 */
+/* ===================================== */
+
+.grilla-fotos {
+    display: grid;
+
+    grid-template-columns:
+        repeat(6, minmax(0,1fr));
+
+    gap: 10px;
+}
+
+.foto {
+    padding: 4px;
+
+    background: var(--crema);
+
+    border: 2px solid var(--azul-oscuro);
+
+    box-shadow:
+        0 3px 7px rgba(75,96,125,0.14);
+
+    transition:
+        transform .18s ease,
+        box-shadow .18s ease;
+
+    position: relative;
+
+    z-index: 1;
+}
+
+.foto img {
+    display: block;
+
+    width: 100%;
+
+    aspect-ratio: 1 / 1;
+
+    object-fit: cover;
+}
+
+.foto:hover {
+    transform: scale(1.45);
+
+    z-index: 20;
+
+    box-shadow:
+        0 10px 26px rgba(75,96,125,0.35);
+}
+
+/* ===================================== */
+/* FLYERS                                */
+/* ===================================== */
+
+.grilla-flyers {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0,1fr));
+
+    gap: 30px 25px;
+
+    max-width: 900px;
+
+    margin: 0 auto;
+
+    align-items: start;
+}
+
+.flyer {
+    display: block;
+
+    padding: 10px;
+
+    background: var(--crema);
+
+    border: 1px solid var(--azul-medio);
+
+    box-shadow:
+        4px 5px 0 rgba(75,96,125,0.15);
+
+    transition:
+        transform .18s ease,
+        box-shadow .18s ease;
+
+    position: relative;
+
+    min-width: 0;
+}
+
+.flyer[hidden] {
+    display: none;
+}
+
+/* PRIMERA FILA */
+
+.flyer:nth-child(1) {
+    transform: rotate(-1deg);
+}
+
+.flyer:nth-child(2) {
+    transform: rotate(1.2deg);
+}
+
+.flyer:nth-child(3) {
+    transform: rotate(-0.6deg);
+}
+
+/* SEGUNDA FILA */
+
+.flyer:nth-child(4) {
+    transform: rotate(1deg);
+}
+
+.flyer:nth-child(5) {
+    transform: rotate(-1.3deg);
+}
+
+.flyer:nth-child(6) {
+    transform: rotate(0.8deg);
+}
+
+/* EFECTO AL PASAR EL MOUSE */
+
+.flyer:hover {
+    transform: rotate(0deg) scale(1.04);
+
+    z-index: 10;
+
+    box-shadow:
+        6px 8px 12px rgba(75,96,125,0.23);
+}
+
+.flyer img {
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    object-fit: contain;
+}
+
+/* ===================================== */
+/* DEMOS                                 */
+/* ===================================== */
+
+.demos {
+    display: grid;
+
+    gap: 15px;
+}
+
+.demo {
+    border: 1px solid var(--azul-medio);
+
+    background: rgba(245,237,222,0.56);
+
+    padding: 14px 16px;
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(180px, 1fr)
+        minmax(250px, 2fr)
+        auto;
+
+    gap: 15px;
+
+    align-items: center;
+}
+
+.demo-nombre {
+    color: var(--azul-oscuro);
+
+    font-family: "Courier New", monospace;
+
+    font-size: 12px;
+
+    overflow-wrap: anywhere;
+}
+
+.demo-estado {
+    display: block;
+
+    margin-top: 5px;
+
+    color: var(--verde);
+
+    font-size: 9px;
+}
+
+.demo audio {
+    width: 100%;
+}
+
+.abrir {
+    color: var(--azul-oscuro);
+
+    font-family: "Courier New", monospace;
+
+    font-size: 10px;
+
+    text-decoration: none;
+
+    border: 1px solid var(--azul-medio);
+
+    padding: 6px 8px;
+
+    white-space: nowrap;
+
+    background: var(--crema);
+}
+
+.abrir:hover {
+    background: var(--rosa-suave);
+}
+
+/* ===================================== */
+/* LETRAS                                */
+/* ===================================== */
+
+.letras-lista {
+    border: 1px solid var(--azul-medio);
+
+    background: rgba(245,237,222,0.50);
+
+    font-family: "Courier New", monospace;
+}
+
+.letra-item {
+    display: grid;
+
+    grid-template-columns:
+        80px 1fr auto;
+
+    gap: 15px;
+
+    align-items: center;
+
+    min-height: 48px;
+
+    padding: 9px 14px;
+
+    border-bottom:
+        1px dotted rgba(75,96,125,0.35);
+}
+
+.letra-item:last-child {
+    border-bottom: none;
+}
+
+.letra-numero {
+    color: var(--verde);
+
+    font-size: 10px;
+}
+
+.letra-nombre {
+    color: var(--azul-oscuro);
+
+    font-size: 12px;
+}
+
+.letra-nombre::before {
+    content: "> ";
+
+    color: var(--rosa);
+}
+
+.letra-link {
+    color: var(--azul-oscuro);
+
+    font-size: 10px;
+
+    text-decoration: none;
+
+    border: 1px solid var(--azul-medio);
+
+    padding: 5px 8px;
+
+    background: var(--crema);
+}
+
+.letra-link:hover {
+    background: var(--rosa-suave);
+}
+
+/* ===================================== */
+/* FOOTER                                */
+/* ===================================== */
+
+.footer {
+    margin-top: 45px;
+
+    padding-top: 15px;
+
+    border-top:
+        3px solid var(--azul-oscuro);
+
+    text-align: center;
+
+    font-family: "Courier New", monospace;
+
+    font-size: 10px;
+
+    color: var(--verde);
+
+    letter-spacing: 1px;
+}
+
+/* ===================================== */
+/* CURSOR DE CORAZÓN                     */
+/* ===================================== */
+
+.cursor-corazon {
+    display: none;
+}
+
+@media (pointer:fine) {
+
+    body,
+    a,
+    audio {
+        cursor: none !important;
+    }
+
+    .cursor-corazon {
+        display: block;
+
+        position: fixed;
+
+        width: 28px;
+        height: 28px;
+
+        left: 0;
+        top: 0;
+
+        pointer-events: none;
+
+        z-index: 999999;
+
+        transform: translate(-4px,-4px);
+
+        image-rendering: pixelated;
+    }
+
+    .cursor-corazon svg {
+        width: 100%;
+        height: 100%;
+
+        display: block;
+    }
+
+    .estela-cursor {
+        position: fixed;
+
+        width: 6px;
+        height: 6px;
+
+        pointer-events: none;
+
+        z-index: 999998;
+
+        animation:
+            desaparecer .7s linear forwards;
+    }
+
+    @keyframes desaparecer {
+
+        0% {
+            opacity: .95;
         }
 
-
-        * {
-            box-sizing: border-box;
-        }
-
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-
-        body {
-
-            margin: 0;
-
-            min-height: 100vh;
-
-            color:
-                var(--texto);
-
-            font-family:
-                "Times New Roman",
-                Times,
-                serif;
-
-            background-color:
-                var(--beige);
-
-            background-image:
-                url("fondo-floral.jpg");
-
-            background-size:
-                cover;
-
-            background-position:
-                center;
-
-            background-repeat:
-                no-repeat;
-
-            background-attachment:
-                fixed;
-
-            padding:
-                25px 15px 50px;
-        }
-
-
-
-        /* ===================================== */
-        /* PAGINA                                */
-        /* ===================================== */
-
-        .pagina {
-
-            width:
-                min(1250px, 100%);
-
-            margin:
-                0 auto;
-
-            background:
-                rgba(234,223,206,0.96);
-
-            border:
-                1px solid
-                var(--azul-medio);
-
-            box-shadow:
-                0 4px 18px
-                rgba(75,96,125,0.20);
-
-            position:
-                relative;
-
-            padding:
-                35px 38px 45px;
-        }
-
-
-        .pagina::before {
-
-            content: "";
-
-            position:
-                absolute;
-
-            inset:
-                8px;
-
-            border:
-                2px solid
-                rgba(75,96,125,0.18);
-
-            pointer-events:
-                none;
-        }
-
-
-        .pagina::after {
-
-            content: "";
-
-            position:
-                absolute;
-
-            inset:
-                15px;
-
-            border:
-                1px dotted
-                rgba(216,161,169,0.32);
-
-            pointer-events:
-                none;
-        }
-
-
-
-        .contenido {
-
-            position:
-                relative;
-
-            z-index:
-                2;
-        }
-
-
-
-        /* ===================================== */
-        /* HEADER                                */
-        /* ===================================== */
-
-        .header {
-
-            display:
-                flex;
-
-            justify-content:
-                space-between;
-
-            gap:
-                25px;
-
-            align-items:
-                flex-start;
-
-            padding-bottom:
-                22px;
-
-            border-bottom:
-                3px solid
-                var(--azul-oscuro);
-        }
-
-
-        .titulo {
-
-            margin:
-                0;
-
-            color:
-                var(--azul-oscuro);
-
-            font-size:
-                clamp(28px, 5vw, 48px);
-
-            letter-spacing:
-                2px;
-
-            line-height:
-                1;
-        }
-
-
-        .subtitulo {
-
-            margin-top:
-                9px;
-
-            color:
-                var(--verde);
-
-            font-family:
-                "Courier New",
-                monospace;
-
-            font-size:
-                11px;
-
-            letter-spacing:
-                1px;
-        }
-
-
-        .volver {
-
-            color:
-                var(--azul-oscuro);
-
-            font-family:
-                "Courier New",
-                monospace;
-
-            font-size:
-                11px;
-
-            text-decoration:
-                none;
-
-            border:
-                1px solid
-                var(--azul-medio);
-
-            background:
-                rgba(245,237,222,0.70);
-
-            padding:
-                7px 10px;
-
-            white-space:
-                nowrap;
-        }
-
-
-        .volver:hover {
-
-            color:
-                var(--rosa);
-        }
-
-
-
-        /* ===================================== */
-        /* NAVEGACION                            */
-        /* ===================================== */
-
-        .nav {
-
-            display:
-                flex;
-
-            flex-wrap:
-                wrap;
-
-            gap:
-                8px;
-
-            margin:
-                20px 0 35px;
-        }
-
-
-        .nav a {
-
-            color:
-                var(--azul-oscuro);
-
-            font-family:
-                "Courier New",
-                monospace;
-
-            font-size:
-                11px;
-
-            text-decoration:
-                none;
-
-            padding:
-                6px 9px;
-
-            border:
-                1px solid
-                var(--azul-medio);
-
-            background:
-                rgba(245,237,222,0.65);
-        }
-
-
-        .nav a:hover {
-
-            background:
-                var(--rosa-suave);
-
-            color:
-                var(--azul-oscuro);
-        }
-
-
-
-        /* ===================================== */
-        /* SECCIONES                             */
-        /* ===================================== */
-
-        .seccion {
-
-            margin-top:
-                40px;
-
-            scroll-margin-top:
-                20px;
-        }
-
-
-        .seccion-cabecera {
-
-            margin-bottom:
-                17px;
-        }
-
-
-        .seccion-titulo {
-
-            margin:
-                0;
-
-            color:
-                var(--azul-oscuro);
-
-            font-size:
-                22px;
-
-            letter-spacing:
-                1px;
-        }
-
-
-        .seccion-titulo::after {
-
-            content:
-                "  ♡";
-
-            color:
-                var(--rosa);
-
-            font-size:
-                17px;
-        }
-
-
-        .seccion-subtitulo {
-
-            margin-top:
-                5px;
-
-            color:
-                #68717c;
-
-            font-family:
-                "Courier New",
-                monospace;
-
-            font-size:
-                10px;
-
-            line-height:
-                1.5;
-        }
-
-
-        .separador {
-
-            margin-top:
-                38px;
-
-            border:
-                0;
-
-            border-top:
-                1px dotted
-                rgba(75,96,125,0.42);
-        }
-
-
-
-        /* ===================================== */
-        /* FOTOS                                 */
-        /* ===================================== */
-
-        .grilla-fotos {
-
-            display:
-                grid;
-
-            grid-template-columns:
-                repeat(6, minmax(0,1fr));
-
-            gap:
-                10px;
-        }
-
-
-        .foto {
-
-            padding:
-                4px;
-
-            background:
-                var(--crema);
-
-            border:
-                2px solid
-                var(--azul-oscuro);
-
-            box-shadow:
-                0 3px 7px
-                rgba(75,96,125,0.14);
-
-            transition:
-                transform .18s ease,
-                box-shadow .18s ease;
-
-            position:
-                relative;
-
-            z-index:
-                1;
-        }
-
-
-        .foto img {
-
-            display:
-                block;
-
-            width:
-                100%;
-
-            aspect-ratio:
-                1 / 1;
-
-            object-fit:
-                cover;
-        }
-
-
-        .foto:hover {
+        100% {
+            opacity: 0;
 
             transform:
-                scale(1.45);
-
-            z-index:
-                20;
-
-            box-shadow:
-                0 10px 26px
-                rgba(75,96,125,0.35);
+                translateY(12px) scale(.3);
         }
 
+    }
 
+}
 
-        /* ===================================== */
-        /* FLYERS                                */
-        /* ===================================== */
+/* ===================================== */
+/* TABLETS                               */
+/* ===================================== */
 
-        .grilla-flyers {
+@media (max-width:900px) {
 
-            display:
-                grid;
+    .grilla-fotos {
+        grid-template-columns:
+            repeat(4,1fr);
+    }
 
-            grid-template-columns:
-                repeat(3, minmax(0,1fr));
+    .demo {
+        grid-template-columns: 1fr;
+    }
 
-            gap:
-                25px;
+}
 
-            max-width:
-                900px;
+/* ===================================== */
+/* CELULARES                             */
+/* ===================================== */
 
-            margin:
-                0 auto;
-        }
+@media (max-width:650px) {
 
+    body {
+        padding: 10px 7px 30px;
+    }
 
-        .flyer {
+    .pagina {
+        padding: 28px 20px 35px;
+    }
 
-            display:
-                block;
+    .header {
+        display: block;
+    }
 
-            padding:
-                10px;
+    .volver {
+        display: inline-block;
 
-            background:
-                var(--crema);
+        margin-top: 18px;
+    }
 
-            border:
-                1px solid
-                var(--azul-medio);
+    .grilla-fotos {
+        grid-template-columns:
+            repeat(2,1fr);
+    }
 
-            box-shadow:
-                4px 5px 0
-                rgba(75,96,125,0.15);
+    .foto:hover {
+        transform: scale(1.03);
+    }
 
-            transition:
-                transform .18s ease;
-        }
+    .grilla-flyers {
+        grid-template-columns: 1fr;
 
+        gap: 25px;
 
-        .flyer:nth-child(1) {
-            transform:
-                rotate(-1deg);
-        }
+        max-width: 360px;
+    }
 
+    .flyer:hover {
+        transform: rotate(0deg) scale(1.02);
+    }
 
-        .flyer:nth-child(2) {
-            transform:
-                rotate(1.2deg);
-        }
+    .letra-item {
+        grid-template-columns: 45px 1fr;
 
+        gap: 8px;
+    }
 
-        .flyer:nth-child(3) {
-            transform:
-                rotate(-0.6deg);
-        }
+    .letra-link {
+        grid-column: 2;
 
+        width: fit-content;
+    }
 
-        .flyer:hover {
+}
 
-            transform:
-                rotate(0deg)
-                scale(1.04);
-        }
-
-
-        .flyer img {
-
-            display:
-                block;
-
-            width:
-                100%;
-
-            height:
-                auto;
-        }
-
-
-
-        /* ===================================== */
-        /* DEMOS                                 */
-        /* ===================================== */
-
-        .demos {
-
-            display:
-                grid;
-
-            gap:
-                15px;
-        }
-
-
-        .demo {
-
-            border:
-                1px solid
-                var(--azul-medio);
-
-            background:
-                rgba(245,237,222,0.56);
-
-            padding:
-                14px 16px;
-
-            display:
-                grid;
-
-            grid-template-columns:
-                minmax(180px, 1fr)
-                minmax(250px, 2fr)
-                auto;
-
-            gap:
-                15px;
-
-            align-items:
-                center;
-        }
-
-
-        .demo-nombre {
-
-            color:
-                var(--azul-oscuro);
-
-            font-family:
-                "Courier New",
-                monospace;
-
-            font-size:
-                12px;
-
-            overflow-wrap:
-                anywhere;
-        }
-
-
-        .demo-estado {
-
-            display:
-                block;
-
-            margin-top:
-                5px;
-
-            color:
-                var(--verde);
-
-            font-size:
-                9px;
-        }
-
-
-        .demo audio {
-
-            width:
-                100%;
-        }
-
-
-        .abrir {
-
-            color:
-                var(--azul-oscuro);
-
-            font-family:
-                "Courier New",
-                monospace;
-
-            font-size:
-                10px;
-
-            text-decoration:
-                none;
-
-            border:
-                1px solid
-                var(--azul-medio);
-
-            padding:
-                6px 8px;
-
-            white-space:
-                nowrap;
-
-            background:
-                var(--crema);
-        }
-
-
-        .abrir:hover {
-
-            background:
-                var(--rosa-suave);
-        }
-
-
-
-        /* ===================================== */
-        /* LETRAS                                */
-        /* ===================================== */
-
-        .letras-lista {
-
-            border:
-                1px solid
-                var(--azul-medio);
-
-            background:
-                rgba(245,237,222,0.50);
-
-            font-family:
-                "Courier New",
-                monospace;
-        }
-
-
-        .letra-item {
-
-            display:
-                grid;
-
-            grid-template-columns:
-                80px 1fr auto;
-
-            gap:
-                15px;
-
-            align-items:
-                center;
-
-            min-height:
-                48px;
-
-            padding:
-                9px 14px;
-
-            border-bottom:
-                1px dotted
-                rgba(75,96,125,0.35);
-        }
-
-
-        .letra-item:last-child {
-
-            border-bottom:
-                none;
-        }
-
-
-        .letra-numero {
-
-            color:
-                var(--verde);
-
-            font-size:
-                10px;
-        }
-
-
-        .letra-nombre {
-
-            color:
-                var(--azul-oscuro);
-
-            font-size:
-                12px;
-        }
-
-
-        .letra-nombre::before {
-
-            content:
-                "> ";
-
-            color:
-                var(--rosa);
-        }
-
-
-        .letra-link {
-
-            color:
-                var(--azul-oscuro);
-
-            font-size:
-                10px;
-
-            text-decoration:
-                none;
-
-            border:
-                1px solid
-                var(--azul-medio);
-
-            padding:
-                5px 8px;
-
-            background:
-                var(--crema);
-        }
-
-
-        .letra-link:hover {
-
-            background:
-                var(--rosa-suave);
-        }
-
-
-
-        /* ===================================== */
-        /* FOOTER                                */
-        /* ===================================== */
-
-        .footer {
-
-            margin-top:
-                45px;
-
-            padding-top:
-                15px;
-
-            border-top:
-                3px solid
-                var(--azul-oscuro);
-
-            text-align:
-                center;
-
-            font-family:
-                "Courier New",
-                monospace;
-
-            font-size:
-                10px;
-
-            color:
-                var(--verde);
-
-            letter-spacing:
-                1px;
-        }
-
-
-
-        /* ===================================== */
-        /* CURSOR                                */
-        /* ===================================== */
-
-        .cursor-corazon {
-
-            display:
-                none;
-        }
-
-
-        @media (pointer:fine) {
-
-            body,
-            a,
-            audio {
-
-                cursor:
-                    none !important;
-            }
-
-
-            .cursor-corazon {
-
-                display:
-                    block;
-
-                position:
-                    fixed;
-
-                width:
-                    28px;
-
-                height:
-                    28px;
-
-                left:
-                    0;
-
-                top:
-                    0;
-
-                pointer-events:
-                    none;
-
-                z-index:
-                    999999;
-
-                transform:
-                    translate(-4px,-4px);
-
-                image-rendering:
-                    pixelated;
-            }
-
-
-            .cursor-corazon svg {
-
-                width:
-                    100%;
-
-                height:
-                    100%;
-
-                display:
-                    block;
-            }
-
-
-            .estela-cursor {
-
-                position:
-                    fixed;
-
-                width:
-                    6px;
-
-                height:
-                    6px;
-
-                pointer-events:
-                    none;
-
-                z-index:
-                    999998;
-
-                animation:
-                    desaparecer
-                    .7s linear forwards;
-            }
-
-
-            @keyframes desaparecer {
-
-                0% {
-
-                    opacity:
-                        .95;
-                }
-
-                100% {
-
-                    opacity:
-                        0;
-
-                    transform:
-                        translateY(12px)
-                        scale(.3);
-                }
-
-            }
-
-        }
-
-
-
-        /* ===================================== */
-        /* RESPONSIVE                            */
-        /* ===================================== */
-
-        @media (max-width:900px) {
-
-            .grilla-fotos {
-
-                grid-template-columns:
-                    repeat(4,1fr);
-            }
-
-
-            .demo {
-
-                grid-template-columns:
-                    1fr;
-            }
-
-        }
-
-
-        @media (max-width:650px) {
-
-            body {
-
-                padding:
-                    10px 7px 30px;
-            }
-
-
-            .pagina {
-
-                padding:
-                    28px 20px 35px;
-            }
-
-
-            .header {
-
-                display:
-                    block;
-            }
-
-
-            .volver {
-
-                display:
-                    inline-block;
-
-                margin-top:
-                    18px;
-            }
-
-
-            .grilla-fotos {
-
-                grid-template-columns:
-                    repeat(2,1fr);
-            }
-
-
-            .foto:hover {
-
-                transform:
-                    scale(1.03);
-            }
-
-
-            .grilla-flyers {
-
-                grid-template-columns:
-                    1fr;
-            }
-
-
-            .letra-item {
-
-                grid-template-columns:
-                    45px 1fr;
-
-                gap:
-                    8px;
-            }
-
-
-            .letra-link {
-
-                grid-column:
-                    2;
-
-                width:
-                    fit-content;
-            }
-
-        }
-
-    </style>
+</style>
 
 </head>
 
-
 <body>
-
 
 <div class="pagina">
 
 <div class="contenido">
 
 
-
     <!-- ===================================== -->
-    <!-- HEADER                                -->
+    <!-- ENCABEZADO                            -->
     <!-- ===================================== -->
 
     <header class="header">
-
 
         <div>
 
@@ -1087,28 +755,25 @@
                 archivos locales
             </h1>
 
-
             <div class="subtitulo">
+
                 carpeta compartida / corazón / villa maría
+
             </div>
 
         </div>
 
+        <a class="volver" href="index.html">
 
-        <a
-            class="volver"
-            href="index.html"
-        >
             [&lt; volver al home]
-        </a>
 
+        </a>
 
     </header>
 
 
-
     <!-- ===================================== -->
-    <!-- NAVEGACION                            -->
+    <!-- NAVEGACIÓN                            -->
     <!-- ===================================== -->
 
     <nav class="nav">
@@ -1132,16 +797,11 @@
     </nav>
 
 
-
     <!-- ===================================== -->
     <!-- FOTOS                                 -->
     <!-- ===================================== -->
 
-    <section
-        class="seccion"
-        id="fotos"
-    >
-
+    <section class="seccion" id="fotos">
 
         <div class="seccion-cabecera">
 
@@ -1149,16 +809,15 @@
                 fotos
             </h2>
 
-
             <div class="seccion-subtitulo">
+
                 archivos encontrados en alguna carpeta sin nombre.
+
             </div>
 
         </div>
 
-
         <div class="grilla-fotos">
-
 
             <div class="foto">
                 <img src="fotos/fotocamarita1.JPG" alt="corazón 1">
@@ -1232,27 +891,19 @@
                 <img src="fotos/fotocamarita18.JPG" alt="corazón 18">
             </div>
 
-
         </div>
-
 
     </section>
 
 
-
     <hr class="separador">
-
 
 
     <!-- ===================================== -->
     <!-- FLYERS                                -->
     <!-- ===================================== -->
 
-    <section
-        class="seccion"
-        id="flyers"
-    >
-
+    <section class="seccion" id="flyers">
 
         <div class="seccion-cabecera">
 
@@ -1260,56 +911,120 @@
                 flyers
             </h2>
 
-
             <div class="seccion-subtitulo">
-                recitales, anuncios, imágenes perdidas y papelitos varios.
+
+                recitales, anuncios, imágenes perdidas
+                y papelitos varios.
+
                 hacé click sobre un flyer para verlo completo.
+
             </div>
 
         </div>
 
-
-
         <div class="grilla-flyers">
 
+
+            <!-- FLYER 1 -->
 
             <a
                 class="flyer"
                 href="flyers/3.png"
                 target="_blank"
+                rel="noopener noreferrer"
             >
 
                 <img
                     src="flyers/3.png"
                     alt="flyer 3"
+                    decoding="async"
                 >
 
             </a>
 
+
+            <!-- FLYER 2 -->
 
             <a
                 class="flyer"
                 href="flyers/4.png"
                 target="_blank"
+                rel="noopener noreferrer"
             >
 
                 <img
                     src="flyers/4.png"
                     alt="flyer 4"
+                    decoding="async"
                 >
 
             </a>
 
 
+            <!-- FLYER 3 -->
+
             <a
                 class="flyer"
                 href="flyers/8.png"
                 target="_blank"
+                rel="noopener noreferrer"
             >
 
                 <img
                     src="flyers/8.png"
                     alt="flyer 8"
+                    decoding="async"
+                >
+
+            </a>
+
+
+            <!-- NUEVO FLYER CNA -->
+
+            <a
+                class="flyer"
+                data-nombre="flyer cna"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+
+                <img
+                    alt="flyer cna"
+                    decoding="async"
+                >
+
+            </a>
+
+
+            <!-- NUEVO FLYER REGIO -->
+
+            <a
+                class="flyer"
+                data-nombre="flyer regio"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+
+                <img
+                    alt="flyer regio"
+                    decoding="async"
+                >
+
+            </a>
+
+
+            <!-- NUEVO FLYER RÍO CUARTO -->
+
+            <a
+                class="flyer"
+                data-nombre="flyer rio cuarto"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+
+                <img
+                    alt="flyer río cuarto"
+                    decoding="async"
                 >
 
             </a>
@@ -1317,24 +1032,17 @@
 
         </div>
 
-
     </section>
 
 
-
     <hr class="separador">
-
 
 
     <!-- ===================================== -->
     <!-- DEMOS                                 -->
     <!-- ===================================== -->
 
-    <section
-        class="seccion"
-        id="demos"
-    >
-
+    <section class="seccion" id="demos">
 
         <div class="seccion-cabecera">
 
@@ -1342,36 +1050,35 @@
                 demos
             </h2>
 
-
             <div class="seccion-subtitulo">
-                acà compartimos nuestros temas que todavia no salieron y versiones tempranas.
+
+                acà compartimos nuestros temas que todavia
+                no salieron y versiones tempranas.
+
             </div>
 
         </div>
 
-
-
         <div class="demos">
 
 
-            <div class="demo">
+            <!-- DEMO 1 -->
 
+            <div class="demo">
 
                 <div class="demo-nombre">
 
                     6. descomposición.mp3
 
                     <span class="demo-estado">
+
                         [ archivo encontrado ]
+
                     </span>
 
                 </div>
 
-
-                <audio
-                    controls
-                    preload="metadata"
-                >
+                <audio controls preload="metadata">
 
                     <source
                         src="demos/6.%20descomposici%C3%B3n.mp3"
@@ -1380,38 +1087,37 @@
 
                 </audio>
 
-
                 <a
                     class="abrir"
                     href="demos/6.%20descomposici%C3%B3n.mp3"
                     target="_blank"
+                    rel="noopener noreferrer"
                 >
-                    [ abrir archivo ]
-                </a>
 
+                    [ abrir archivo ]
+
+                </a>
 
             </div>
 
 
+            <!-- DEMO 2 -->
 
             <div class="demo">
-
 
                 <div class="demo-nombre">
 
                     todo mal single.mp3
 
                     <span class="demo-estado">
+
                         [ archivo encontrado ]
+
                     </span>
 
                 </div>
 
-
-                <audio
-                    controls
-                    preload="metadata"
-                >
+                <audio controls preload="metadata">
 
                     <source
                         src="demos/todo%20mal%20single.mp3"
@@ -1420,39 +1126,32 @@
 
                 </audio>
 
-
                 <a
                     class="abrir"
                     href="demos/todo%20mal%20single.mp3"
                     target="_blank"
+                    rel="noopener noreferrer"
                 >
-                    [ abrir archivo ]
-                </a>
 
+                    [ abrir archivo ]
+
+                </a>
 
             </div>
 
-
         </div>
-
 
     </section>
 
 
-
     <hr class="separador">
-
 
 
     <!-- ===================================== -->
     <!-- LETRAS                                -->
     <!-- ===================================== -->
 
-    <section
-        class="seccion"
-        id="letras"
-    >
-
+    <section class="seccion" id="letras">
 
         <div class="seccion-cabecera">
 
@@ -1460,17 +1159,18 @@
                 letras
             </h2>
 
-
             <div class="seccion-subtitulo">
-                archivos de texto <3 
+
+                archivos de texto &lt;3
+
             </div>
 
         </div>
 
-
-
         <div class="letras-lista">
 
+
+            <!-- CORAZÓN -->
 
             <div class="letra-item">
 
@@ -1486,12 +1186,15 @@
                     class="letra-link"
                     href="letra-corazon.html"
                 >
+
                     [ abrir ]
+
                 </a>
 
             </div>
 
 
+            <!-- STARDEW VALLEY -->
 
             <div class="letra-item">
 
@@ -1507,12 +1210,15 @@
                     class="letra-link"
                     href="letra-stardew-valley.html"
                 >
+
                     [ abrir ]
+
                 </a>
 
             </div>
 
 
+            <!-- SANTO LAGO -->
 
             <div class="letra-item">
 
@@ -1528,12 +1234,15 @@
                     class="letra-link"
                     href="letra-santo-lago.html"
                 >
+
                     [ abrir ]
+
                 </a>
 
             </div>
 
 
+            <!-- CERO -->
 
             <div class="letra-item">
 
@@ -1549,12 +1258,15 @@
                     class="letra-link"
                     href="letra-cero.html"
                 >
+
                     [ abrir ]
+
                 </a>
 
             </div>
 
 
+            <!-- VEHÍCULO AUTOMOTOR -->
 
             <div class="letra-item">
 
@@ -1570,12 +1282,15 @@
                     class="letra-link"
                     href="letra-vehiculo-automotor.html"
                 >
+
                     [ abrir ]
+
                 </a>
 
             </div>
 
 
+            <!-- DESCOMPOSICIÓN -->
 
             <div class="letra-item">
 
@@ -1591,12 +1306,15 @@
                     class="letra-link"
                     href="letra-descomposicion.html"
                 >
+
                     [ abrir ]
+
                 </a>
 
             </div>
 
 
+            <!-- QUEDATE -->
 
             <div class="letra-item">
 
@@ -1612,12 +1330,15 @@
                     class="letra-link"
                     href="letra-quedate.html"
                 >
+
                     [ abrir ]
+
                 </a>
 
             </div>
 
 
+            <!-- CONTRALUZ -->
 
             <div class="letra-item">
 
@@ -1633,17 +1354,16 @@
                     class="letra-link"
                     href="letra-contraluz.html"
                 >
+
                     [ abrir ]
+
                 </a>
 
             </div>
 
-
         </div>
 
-
     </section>
-
 
 
     <!-- ===================================== -->
@@ -1657,20 +1377,19 @@
 
     </footer>
 
-
 </div>
 
 </div>
-
 
 
 <!-- ===================================== -->
-<!-- CURSOR                                -->
+<!-- CURSOR CORAZÓN                        -->
 <!-- ===================================== -->
 
 <div
     class="cursor-corazon"
     id="cursorCorazon"
+    aria-hidden="true"
 >
 
     <svg
@@ -1713,119 +1432,152 @@
 </div>
 
 
-
 <script>
 
-    const cursorCorazon =
-        document.getElementById(
-            "cursorCorazon"
-        );
+/* =========================================
+   DETECCIÓN AUTOMÁTICA DE FLYERS
+========================================= */
 
+function cargarFlyer(enlace) {
 
-    const coloresEstela = [
+    const img =
+        enlace.querySelector("img");
 
-        "#d8a1a9",
-        "#879eb3",
-        "#8d9a78",
-        "#f5edde",
-        "#a6b7c7"
+    const base =
+        "flyers/" +
+        encodeURIComponent(enlace.dataset.nombre);
+
+    const formatos = [
+
+        "png",
+        "jpg",
+        "jpeg",
+        "webp",
+        "jfif",
+
+        "PNG",
+        "JPG",
+        "JPEG",
+        "WEBP",
+        "JFIF",
+
+        "avif",
+        "AVIF",
+        "gif",
+        "GIF"
 
     ];
 
+    let i = 0;
 
-    let ultimoRastro =
-        0;
+    function probar() {
 
+        if (i === formatos.length) {
 
+            enlace.hidden = true;
 
-    document.addEventListener(
-
-        "mousemove",
-
-        evento => {
-
-
-            cursorCorazon.style.left =
-                evento.clientX +
-                "px";
-
-
-            cursorCorazon.style.top =
-                evento.clientY +
-                "px";
-
-
-            const ahora =
-                Date.now();
-
-
-            if (
-                ahora -
-                ultimoRastro <
-                35
-            ) {
-
-                return;
-            }
-
-
-            ultimoRastro =
-                ahora;
-
-
-            const pixel =
-                document.createElement(
-                    "div"
-                );
-
-
-            pixel.className =
-                "estela-cursor";
-
-
-            pixel.style.left =
-                evento.clientX +
-                "px";
-
-
-            pixel.style.top =
-                evento.clientY +
-                "px";
-
-
-            pixel.style.background =
-                coloresEstela[
-                    Math.floor(
-                        Math.random() *
-                        coloresEstela.length
-                    )
-                ];
-
-
-            document.body.appendChild(
-                pixel
+            console.warn(
+                "No se encontró el flyer:",
+                enlace.dataset.nombre
             );
 
-
-            setTimeout(
-
-                () => {
-
-                    pixel.remove();
-
-                },
-
-                700
-
-            );
+            return;
 
         }
 
-    );
+        const ruta =
+            base + "." + formatos[i++];
 
+        enlace.href = ruta;
+
+        img.src = ruta;
+
+    }
+
+    img.onerror = probar;
+
+    probar();
+
+}
+
+document
+    .querySelectorAll(".flyer[data-nombre]")
+    .forEach(cargarFlyer);
+
+
+/* =========================================
+   CURSOR Y ESTELA DE COLORES
+========================================= */
+
+const cursorCorazon =
+    document.getElementById("cursorCorazon");
+
+const coloresEstela = [
+
+    "#d8a1a9",
+    "#879eb3",
+    "#8d9a78",
+    "#f5edde",
+    "#a6b7c7"
+
+];
+
+let ultimoRastro = 0;
+
+document.addEventListener(
+
+    "mousemove",
+
+    evento => {
+
+        cursorCorazon.style.left =
+            evento.clientX + "px";
+
+        cursorCorazon.style.top =
+            evento.clientY + "px";
+
+        const ahora = Date.now();
+
+        if (ahora - ultimoRastro < 35) {
+
+            return;
+
+        }
+
+        ultimoRastro = ahora;
+
+        const pixel =
+            document.createElement("div");
+
+        pixel.className = "estela-cursor";
+
+        pixel.style.left =
+            evento.clientX + "px";
+
+        pixel.style.top =
+            evento.clientY + "px";
+
+        pixel.style.background =
+            coloresEstela[
+                Math.floor(
+                    Math.random() *
+                    coloresEstela.length
+                )
+            ];
+
+        document.body.appendChild(pixel);
+
+        setTimeout(() => {
+
+            pixel.remove();
+
+        }, 700);
+
+    }
+
+);
 
 </script>
-
 
 </body>
 
