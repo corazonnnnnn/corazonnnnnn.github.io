@@ -1,243 +1,1814 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
+
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="corazón 2026: anuario no oficial de actividades, ruidos y desplazamientos.">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<meta name="description"
+content="corazón 2026: anuario no oficial de actividades, ruidos y desplazamientos.">
+
 <title>corazón / anuario 2026</title>
+
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
 <style>
-:root{--azul:#4b607d;--azul-medio:#879eb3;--beige:#eadfce;--crema:#f5edde;--papel:#fcfaf6;--rosa:#d8a1a9;--rosa-suave:#edd4d7;--verde:#657650;--texto:#2e3440;--mono:'Courier New',monospace;--serif:'Times New Roman',Times,serif;}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--texto);font-family:var(--serif);background:var(--beige) url('fondo-floral.jpg') center/cover fixed;}
-a{color:var(--azul)}button{font:inherit;color:inherit}a:focus-visible,button:focus-visible{outline:2px dashed var(--azul);outline-offset:4px}::selection{background:var(--rosa-suave);color:var(--azul)}
-.pagina{width:min(980px,calc(100% - 28px));margin:24px auto 44px;padding:34px 45px 28px;background:rgba(234,223,206,.97);border:1px solid var(--azul-medio);box-shadow:5px 6px 0 #4b607d30,0 8px 28px #4b607d22;position:relative;isolation:isolate;}
-.pagina:before,.pagina:after{content:'';position:absolute;inset:8px;border:2px solid #4b607d24;pointer-events:none;z-index:-1}.pagina:after{inset:14px;border:1px dotted #d8a1a988}
-.barra{display:flex;justify-content:space-between;align-items:center;gap:12px;font:10px var(--mono);color:var(--verde);padding-bottom:12px;border-bottom:1px dotted var(--azul-medio);overflow-wrap:anywhere}.volver{display:inline-block;padding:7px 9px;border:1px solid var(--azul-medio);background:var(--crema);text-decoration:none;white-space:nowrap}.volver:hover,.indice a:hover,.enlace:hover{background:var(--rosa-suave)}
-.portada{padding:37px 0 27px;text-align:center;position:relative}.archivo{font:11px var(--mono);letter-spacing:2px;color:var(--verde);margin-bottom:11px}.portada h1{font-size:clamp(45px,9vw,96px);font-weight:normal;line-height:.93;color:var(--azul);letter-spacing:-3px;margin:12px 0}.portada h1 span{color:var(--rosa);font-size:.64em;vertical-align:top;letter-spacing:0}.subtitulo{font:italic 19px var(--serif);color:var(--azul);margin:18px 0 23px}.portada-foto{width:min(100%,690px);margin:0 auto;transform:rotate(-1deg);position:relative}.portada-foto .marco{padding:9px 9px 22px}.portada-foto .imagen{aspect-ratio:16/7}.sello{font:10px var(--mono);color:var(--verde);letter-spacing:1px;margin:20px 0 0}.indice{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 8px;padding:14px 8px;border-block:1px dashed var(--azul-medio);font:10px var(--mono)}.indice a{text-decoration:none;padding:5px 7px;border:1px solid #879eb366;background:var(--crema)}
-.capitulo{padding:35px 0 33px;border-bottom:1px dotted var(--azul-medio);scroll-margin-top:16px}.cabecera{display:flex;align-items:baseline;gap:12px;margin-bottom:20px}.numero{font:11px var(--mono);color:var(--azul);background:var(--rosa-suave);border:1px solid #d8a1a9;padding:4px 6px;flex:none}.cabecera h2{font-size:clamp(23px,4vw,34px);color:var(--azul);font-weight:normal;line-height:1.08;margin:0;overflow-wrap:anywhere}.cabecera:after{content:'';height:1px;background:var(--rosa);flex:1;min-width:12px;opacity:.65}
-.conexiones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 20px;padding:0;list-style:none;margin:0}.conexiones li{background:#f5edde99;border-bottom:1px dotted var(--azul-medio);padding:12px 13px;font-size:20px;color:var(--azul)}.conexiones li:before{content:'♡';color:#b66e7a;margin-right:11px}
-.grilla{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px 16px;align-items:start}
-.grilla>.ficha{grid-column:span var(--ancho,4)}
-.grilla>.ficha:only-child{width:min(100%,440px);justify-self:center;grid-column:1/-1}
-.grilla:empty{display:none}
-.sin-foto{display:flex;justify-content:center;flex-wrap:wrap;gap:10px 24px;margin-top:12px;color:var(--azul);font-style:italic}
-.sin-foto:empty{display:none}
-.clip{background:var(--azul);color:var(--crema);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;font:12px var(--mono)}
-.clip:before{content:"▶";font:26px var(--serif);border:1px solid currentColor;border-radius:50%;padding:10px 12px 10px 16px}
-.clip:hover{background:#394d68}
-#videoVisor{width:100%;max-height:75vh;background:#111}
-#visor [hidden]{display:none!important}
-@media(max-width:680px){
- .grilla{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 11px}
- .grilla>.ficha{grid-column:auto}
- .grilla>.ficha:last-child:nth-child(odd):not(:only-child){grid-column:1/-1;width:calc((100% - 11px)/2);justify-self:center}
+
+:root {
+    --azul: #4b607d;
+    --azul-medio: #879eb3;
+    --beige: #eadfce;
+    --crema: #f5edde;
+    --papel: #fcfaf6;
+    --rosa: #d8a1a9;
+    --rosa-suave: #edd4d7;
+    --verde: #657650;
+    --texto: #2e3440;
+
+    --mono: 'Courier New', monospace;
+    --serif: 'Times New Roman', Times, serif;
 }
-.ficha{min-width:0;margin:0;position:relative}.marco{background:var(--papel);border:1px solid #879eb399;padding:6px 6px 12px;box-shadow:2px 3px 0 #4b607d18;transition:transform .2s,box-shadow .2s;position:relative;min-width:0}.grilla .ficha:nth-child(4n+1) .marco{transform:rotate(-1.1deg)}.grilla .ficha:nth-child(4n+3) .marco{transform:rotate(1deg)}.ficha:hover .marco{transform:rotate(0);box-shadow:2px 4px 9px #4b607d25}.imagen{display:block;width:100%;aspect-ratio:4/3;position:relative;overflow:hidden;background:var(--crema);border:1px dashed #879eb3;padding:0;text-align:center}.cuadrado .imagen{aspect-ratio:1}.imagen img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}.imagen.disponible{border:0;cursor:zoom-in}.imagen.disponible img{transition:transform .24s}.imagen.disponible:hover img{transform:scale(1.07)}.pie{padding:10px 2px 0;text-align:center;font:17px var(--serif);color:var(--azul);line-height:1.15;overflow-wrap:anywhere}.pie small{display:block;margin-top:5px;font:10px var(--mono);color:var(--verde);line-height:1.4}.solo-fotos .marco{padding-bottom:8px}
-.pistas{list-style:none;padding:0;margin:0;border-block:1px solid var(--azul-medio);background:#f5edde88}.pistas li{display:flex;align-items:baseline;gap:16px;padding:16px 12px;border-bottom:1px dotted #879eb388;font-size:clamp(18px,3vw,25px);color:var(--azul)}.pistas li:last-child{border:0}.pistas li span{font:12px var(--mono);color:var(--verde);flex:none}
-.misterio .imagen{display:grid;place-items:center;background:repeating-linear-gradient(-45deg,#f5edde,#f5edde 9px,#eadfce 9px,#eadfce 10px);border:1px dashed var(--azul-medio)}.misterio .pregunta{font:clamp(24px,5vw,55px) var(--mono);color:var(--azul);animation:misterio 2.4s step-end infinite}.misterio .pie small{letter-spacing:2px}@keyframes misterio{0%,83%,100%{opacity:1}86%,93%{opacity:.3}}
-.final{text-align:center;padding:40px 5px 22px}.final h2{font-size:clamp(28px,5vw,44px);font-weight:normal;color:var(--azul);margin:0 0 13px}.final p{margin:8px 0;font-size:19px;color:var(--azul)}.final .gracias{font:12px var(--mono);color:var(--verde);margin:19px 0 24px}.enlace{display:inline-block;text-decoration:none;padding:9px 12px;font:11px var(--mono);border:1px solid var(--azul-medio);background:var(--crema)}.pie-pagina{border-top:1px dotted var(--azul-medio);padding-top:13px;text-align:center;font:9px var(--mono);color:var(--verde);letter-spacing:1px}
-#visor{width:min(95vw,950px);max-height:95dvh;padding:7px;border:2px solid var(--azul);background:var(--beige);color:var(--azul);box-shadow:8px 8px 0 #4b607d44}#visor::backdrop{background:#252b35cb}#visor .barra-visor{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--azul);color:var(--crema);font:11px var(--mono);padding:8px}#cerrarVisor{background:transparent;border:1px solid var(--crema);color:var(--crema);padding:4px 8px;cursor:pointer}#fotoVisor{display:block;width:100%;max-height:calc(90dvh - 65px);object-fit:contain;background:var(--crema)}
-.cursor-corazon{display:none;position:fixed;pointer-events:none;z-index:99999;left:0;top:0;width:26px;height:26px;transform:translate(-4px,-4px);image-rendering:pixelated}.estela{position:fixed;pointer-events:none;width:6px;height:6px;z-index:99998;animation:estela .7s linear forwards}@keyframes estela{to{opacity:0;transform:translateY(12px) scale(.25)}}
-@media(pointer:fine){html.cursor-activo,html.cursor-activo *{cursor:none!important}html.cursor-activo .cursor-corazon{display:block}html.cursor-activo:has(dialog[open]) .cursor-corazon{display:none}html.cursor-activo:has(dialog[open]) dialog,html.cursor-activo:has(dialog[open]) dialog *{cursor:auto!important}}
-@media(max-width:680px){.pagina{width:calc(100% - 16px);padding:25px 22px 22px;margin:8px auto 24px}.barra{font-size:9px;flex-wrap:wrap}.portada{padding:27px 0 20px}.subtitulo{font-size:17px}.capitulo{padding:27px 0}.conexiones{grid-template-columns:1fr;gap:6px}.conexiones li{font-size:18px;padding:9px 11px}.pie{font-size:15px}.cabecera{gap:8px;margin-bottom:16px}.portada-foto .imagen{aspect-ratio:4/3}.marco{padding:5px 5px 9px}.indice{justify-content:flex-start}.final .enlace{margin:3px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}.estela{display:none}}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    color: var(--texto);
+    font-family: var(--serif);
+    background: var(--beige);
+    isolation: isolate;
+}
+
+/* FONDO FLORAL OPTIMIZADO */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+
+    background:
+        url("fondo-floral.jpg")
+        center / cover;
+
+    transform: translateZ(0);
+}
+
+a {
+    color: var(--azul);
+}
+
+button {
+    font: inherit;
+    color: inherit;
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 2px dashed var(--azul);
+    outline-offset: 4px;
+}
+
+::selection {
+    background: var(--rosa-suave);
+    color: var(--azul);
+}
+
+/* RECUADRO PRINCIPAL */
+
+.pagina {
+    width: min(980px, calc(100% - 28px));
+
+    margin: 24px auto 44px;
+    padding: 34px 45px 28px;
+
+    background: rgba(234, 223, 206, .97);
+
+    border: 1px solid var(--azul-medio);
+
+    box-shadow:
+        5px 6px 0 #4b607d30,
+        0 8px 28px #4b607d22;
+
+    position: relative;
+    isolation: isolate;
+}
+
+.pagina::before,
+.pagina::after {
+    content: "";
+    position: absolute;
+    inset: 8px;
+
+    border: 2px solid #4b607d24;
+
+    pointer-events: none;
+    z-index: -1;
+}
+
+.pagina::after {
+    inset: 14px;
+    border: 1px dotted #d8a1a988;
+}
+
+/* BARRA SUPERIOR */
+
+.barra {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+
+    font: 10px var(--mono);
+    color: var(--verde);
+
+    padding-bottom: 12px;
+
+    border-bottom: 1px dotted var(--azul-medio);
+
+    overflow-wrap: anywhere;
+}
+
+.volver {
+    display: inline-block;
+
+    padding: 7px 9px;
+
+    border: 1px solid var(--azul-medio);
+    background: var(--crema);
+
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.volver:hover,
+.indice a:hover,
+.enlace:hover {
+    background: var(--rosa-suave);
+}
+
+/* PORTADA */
+
+.portada {
+    padding: 37px 0 27px;
+    text-align: center;
+    position: relative;
+}
+
+.archivo {
+    font: 11px var(--mono);
+    letter-spacing: 2px;
+    color: var(--verde);
+    margin-bottom: 11px;
+}
+
+.portada h1 {
+    font-size: clamp(45px, 9vw, 96px);
+
+    font-weight: normal;
+    line-height: .93;
+
+    color: var(--azul);
+
+    letter-spacing: -3px;
+    margin: 12px 0;
+}
+
+.portada h1 span {
+    color: var(--rosa);
+    font-size: .64em;
+    vertical-align: top;
+    letter-spacing: 0;
+}
+
+.sello {
+    font: 10px var(--mono);
+
+    color: var(--verde);
+    letter-spacing: 1px;
+
+    margin: 20px 0 0;
+}
+
+/* ÍNDICE */
+
+.indice {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+
+    gap: 6px 8px;
+
+    padding: 14px 8px;
+
+    border-block: 1px dashed var(--azul-medio);
+
+    font: 10px var(--mono);
+}
+
+.indice a {
+    text-decoration: none;
+
+    padding: 5px 7px;
+
+    border: 1px solid #879eb366;
+
+    background: var(--crema);
+}
+
+/* CAPÍTULOS */
+
+.capitulo {
+    padding: 35px 0 33px;
+
+    border-bottom: 1px dotted var(--azul-medio);
+
+    scroll-margin-top: 16px;
+}
+
+.cabecera {
+    display: flex;
+    align-items: baseline;
+
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.numero {
+    font: 11px var(--mono);
+
+    color: var(--azul);
+    background: var(--rosa-suave);
+
+    border: 1px solid #d8a1a9;
+
+    padding: 4px 6px;
+    flex: none;
+}
+
+.cabecera h2 {
+    font-size: clamp(23px, 4vw, 34px);
+
+    color: var(--azul);
+
+    font-weight: normal;
+    line-height: 1.08;
+
+    margin: 0;
+
+    overflow-wrap: anywhere;
+}
+
+.cabecera::after {
+    content: "";
+
+    height: 1px;
+    background: var(--rosa);
+
+    flex: 1;
+    min-width: 12px;
+
+    opacity: .65;
+}
+
+/* BANDAS */
+
+.conexiones {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 9px 20px;
+
+    padding: 0;
+    list-style: none;
+    margin: 0;
+}
+
+.conexiones li {
+    background: #f5edde99;
+
+    border-bottom:
+        1px dotted var(--azul-medio);
+
+    padding: 12px 13px;
+
+    font-size: 20px;
+    color: var(--azul);
+}
+
+.conexiones li::before {
+    content: "♡";
+    color: #b66e7a;
+    margin-right: 11px;
+}
+
+/* GRILLAS AUTOMÁTICAS */
+
+.grilla {
+    display: grid;
+
+    grid-template-columns:
+        repeat(12, minmax(0, 1fr));
+
+    gap: 20px 16px;
+
+    align-items: start;
+}
+
+.grilla > .ficha {
+    grid-column: span var(--ancho, 4);
+}
+
+.grilla > .ficha:only-child {
+    width: min(100%, 440px);
+
+    justify-self: center;
+    grid-column: 1 / -1;
+}
+
+.grilla:empty {
+    display: none;
+}
+
+.sin-foto {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+
+    gap: 10px 24px;
+
+    margin-top: 12px;
+
+    color: var(--azul);
+    font-style: italic;
+}
+
+.sin-foto:empty {
+    display: none;
+}
+
+/* FOTOGRAFÍAS */
+
+.ficha {
+    min-width: 0;
+    margin: 0;
+    position: relative;
+}
+
+.marco {
+    background: var(--papel);
+
+    border: 1px solid #879eb399;
+
+    padding: 6px 6px 12px;
+
+    box-shadow: 2px 3px 0 #4b607d18;
+
+    transition:
+        transform .2s,
+        box-shadow .2s;
+
+    position: relative;
+    min-width: 0;
+}
+
+.grilla .ficha:nth-child(4n+1) .marco {
+    transform: rotate(-1.1deg);
+}
+
+.grilla .ficha:nth-child(4n+3) .marco {
+    transform: rotate(1deg);
+}
+
+.ficha:hover .marco {
+    transform: rotate(0);
+
+    box-shadow:
+        2px 4px 9px #4b607d25;
+}
+
+.imagen {
+    display: block;
+
+    width: 100%;
+    aspect-ratio: 4 / 3;
+
+    position: relative;
+    overflow: hidden;
+
+    background: var(--crema);
+
+    border: 1px dashed #879eb3;
+
+    padding: 0;
+    text-align: center;
+}
+
+.cuadrado .imagen {
+    aspect-ratio: 1;
+}
+
+.imagen img {
+    position: absolute;
+    inset: 0;
+
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+}
+
+.imagen.disponible {
+    border: 0;
+    cursor: zoom-in;
+}
+
+.imagen.disponible img {
+    transition: transform .24s;
+}
+
+.imagen.disponible:hover img {
+    transform: scale(1.07);
+}
+
+.pie {
+    padding: 10px 2px 0;
+
+    text-align: center;
+
+    font: 17px var(--serif);
+    color: var(--azul);
+
+    line-height: 1.15;
+
+    overflow-wrap: anywhere;
+}
+
+.pie small {
+    display: block;
+
+    margin-top: 5px;
+
+    font: 10px var(--mono);
+    color: var(--verde);
+
+    line-height: 1.4;
+}
+
+.solo-fotos .marco {
+    padding-bottom: 8px;
+}
+
+/* TEMAS NUEVOS Y REPRODUCTORES */
+
+.pistas {
+    list-style: none;
+
+    padding: 0;
+    margin: 0;
+
+    border-block:
+        1px solid var(--azul-medio);
+
+    background: #f5edde88;
+}
+
+.pistas li {
+    display: grid;
+
+    grid-template-columns:
+        auto minmax(0, 1fr) minmax(270px, 40%);
+
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 14px 12px;
+
+    border-bottom: 1px dotted #879eb388;
+
+    font-size: clamp(18px, 3vw, 25px);
+
+    color: var(--azul);
+}
+
+.pistas li:last-child {
+    border: 0;
+}
+
+.pistas li span,
+.pistas small {
+    font: 12px var(--mono);
+    color: var(--verde);
+}
+
+.pistas audio {
+    width: 100%;
+    min-width: 0;
+    height: 40px;
+}
+
+.pistas small {
+    grid-column: 2 / -1;
+    color: #894452;
+}
+
+/* LANZAMIENTO MISTERIOSO */
+
+.misterio .imagen {
+    display: grid;
+    place-items: center;
+
+    background:
+        repeating-linear-gradient(
+            -45deg,
+            #f5edde,
+            #f5edde 9px,
+            #eadfce 9px,
+            #eadfce 10px
+        );
+
+    border: 1px dashed var(--azul-medio);
+}
+
+.misterio .pregunta {
+    font: clamp(24px, 5vw, 55px) var(--mono);
+
+    color: var(--azul);
+
+    animation:
+        misterio 2.4s step-end infinite;
+}
+
+.misterio .pie small {
+    letter-spacing: 2px;
+}
+
+@keyframes misterio {
+    0%, 83%, 100% {
+        opacity: 1;
+    }
+
+    86%, 93% {
+        opacity: .3;
+    }
+}
+
+/* FINAL DEL ANUARIO */
+
+.final {
+    text-align: center;
+    padding: 40px 5px 22px;
+}
+
+.final h2 {
+    font-size: clamp(28px, 5vw, 44px);
+
+    font-weight: normal;
+    color: var(--azul);
+
+    margin: 0 0 13px;
+}
+
+.final p {
+    margin: 8px 0;
+    font-size: 19px;
+    color: var(--azul);
+}
+
+.final .gracias {
+    font: 12px var(--mono);
+
+    color: var(--verde);
+    margin: 19px 0 24px;
+}
+
+.enlace {
+    display: inline-block;
+
+    text-decoration: none;
+
+    padding: 9px 12px;
+
+    font: 11px var(--mono);
+
+    border: 1px solid var(--azul-medio);
+
+    background: var(--crema);
+}
+
+.pie-pagina {
+    border-top:
+        1px dotted var(--azul-medio);
+
+    padding-top: 13px;
+
+    text-align: center;
+
+    font: 9px var(--mono);
+
+    color: var(--verde);
+    letter-spacing: 1px;
+}
+
+/* VISOR DE FOTOGRAFÍAS */
+
+#visor {
+    width: min(95vw, 950px);
+    max-height: 95dvh;
+
+    padding: 7px;
+
+    border: 2px solid var(--azul);
+
+    background: var(--beige);
+    color: var(--azul);
+
+    box-shadow: 8px 8px 0 #4b607d44;
+}
+
+#visor::backdrop {
+    background: #252b35cb;
+}
+
+#visor .barra-visor {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 10px;
+
+    background: var(--azul);
+    color: var(--crema);
+
+    font: 11px var(--mono);
+
+    padding: 8px;
+}
+
+#cerrarVisor {
+    background: transparent;
+
+    border: 1px solid var(--crema);
+
+    color: var(--crema);
+
+    padding: 4px 8px;
+    cursor: pointer;
+}
+
+#fotoVisor {
+    display: block;
+
+    width: 100%;
+    max-height: calc(90dvh - 65px);
+
+    object-fit: contain;
+
+    background: var(--crema);
+}
+
+/* CURSOR DE CORAZÓN 8 BITS */
+
+@media (pointer: fine) {
+
+    body,
+    body a,
+    body .imagen.disponible {
+        cursor: url("data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%208%208%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20shape-rendering%3D%22crispEdges%22%20width%3D%2226%22%20height%3D%2226%22%3E%3Cpath%20fill%3D%22%234b607d%22%20d%3D%22M1%200h2v1h2V0h2v1h1v3H7v1H6v1H5v1H3V6H2V5H1V4H0V1h1z%22%2F%3E%3Cpath%20fill%3D%22%23d8a1a9%22%20d%3D%22M1%201h2v1h2V1h2v1h1v2H7v1H6v1H5v1H3V6H2V5H1V4H0V2h1z%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23f5edde%22%2F%3E%3C%2Fsvg%3E") 4 4, auto;
+    }
+
+    audio,
+    dialog {
+        cursor: auto;
+    }
+
+}
+
+.estela {
+    position: fixed;
+
+    pointer-events: none;
+
+    width: 6px;
+    height: 6px;
+
+    z-index: 99998;
+
+    opacity: 0;
+
+    top: 0;
+    left: 0;
+}
+
+/* ADAPTACIÓN A CELULARES */
+
+@media (max-width: 760px) {
+
+    .pistas li {
+        grid-template-columns: auto 1fr;
+
+        gap: 9px;
+        padding: 12px 5px;
+    }
+
+    .pistas audio,
+    .pistas small {
+        grid-column: 1 / -1;
+    }
+
+}
+
+@media (max-width: 680px) {
+
+    .pagina {
+        width: calc(100% - 16px);
+
+        padding: 25px 22px 22px;
+        margin: 8px auto 24px;
+    }
+
+    .barra {
+        font-size: 9px;
+        flex-wrap: wrap;
+    }
+
+    .portada {
+        padding: 27px 0 20px;
+    }
+
+    .capitulo {
+        padding: 27px 0;
+    }
+
+    .grilla {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 15px 11px;
+    }
+
+    .grilla > .ficha {
+        grid-column: auto;
+    }
+
+    .grilla > .ficha:last-child:nth-child(odd):not(:only-child) {
+        grid-column: 1 / -1;
+
+        width: calc((100% - 11px) / 2);
+
+        justify-self: center;
+    }
+
+    .conexiones {
+        grid-template-columns: 1fr;
+        gap: 6px;
+    }
+
+    .conexiones li {
+        font-size: 18px;
+        padding: 9px 11px;
+    }
+
+    .pie {
+        font-size: 15px;
+    }
+
+    .cabecera {
+        gap: 8px;
+        margin-bottom: 16px;
+    }
+
+    .marco {
+        padding: 5px 5px 9px;
+    }
+
+    .indice {
+        justify-content: flex-start;
+    }
+
+    .final .enlace {
+        margin: 3px;
+    }
+
+}
+
+/* REDUCCIÓN DE MOVIMIENTO */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .estela {
+        display: none;
+    }
+
+}
+
 </style>
+
 </head>
+
 <body>
+
 <main class="pagina" id="arriba">
-<header class="barra"><span>C:\corazon\anuarios\2026\</span><a class="volver" href="index.html">[ &lt; volver al inicio ]</a></header>
-<section class="portada" aria-labelledby="titulo">
-<div class="archivo">ARCHIVO ANUAL / 001 / 2026</div>
-<h1 id="titulo">corazón 2026 <span>♡</span></h1>
-<p class="subtitulo">365 días de dudosas decisiones musicales.</p>
-<div class="sello">villa maría, argentina / anuario no oficial</div>
-</section>
-<nav class="indice" aria-label="Índice del anuario">
-<a href="#bandas">01. bandas</a><a href="#movilidad">02. movilidad</a><a href="#temas">03. temas nuevos</a><a href="#lanzamientos">04. lanzamientos</a><a href="#lugares">05. lugares</a><a href="#gastos">06. gastos</a><a href="#comidas">07. comidas</a><a href="#rio">08. evidencia río iv</a><a href="#fotos">09. fotos y videos</a>
-</nav>
-<section id="bandas" class="capitulo">
-<div class="cabecera"><span class="numero">01</span><h2>bandas con las que compartimos</h2></div>
-<ul class="conexiones"><li>las maquetas</li><li>testi y las violentas</li><li>amenaza fantasma</li><li>martes videoclub</li><li>un jardín suspendido</li><li>panacea</li></ul>
-</section>
-<section id="movilidad" class="capitulo">
-<div class="cabecera"><span class="numero">02</span><h2>medios de movilidad utilizados</h2></div>
-<div class="grilla" id="galeria-movilidad"></div>
-</section>
-<section id="temas" class="capitulo">
-<div class="cabecera"><span class="numero">03</span><h2>temas nuevos</h2></div>
-<ol class="pistas"><li><span>01.</span>astronauta solo (en el espacio)</li><li><span>02.</span>todo mal</li><li><span>03.</span>todo le aburre</li></ol>
-</section>
-<section id="lanzamientos" class="capitulo">
-<div class="cabecera"><span class="numero">04</span><h2>lanzamientos</h2></div>
-<div class="grilla cuadrado" id="galeria-lanzamientos"></div>
-</section>
-<section id="lugares" class="capitulo">
-<div class="cabecera"><span class="numero">05</span><h2>lugares donde hicimos ruido</h2></div>
-<div class="grilla" id="galeria-lugares"></div>
-</section>
-<section id="gastos" class="capitulo">
-<div class="cabecera"><span class="numero">06</span><h2>gastos innecesarios</h2></div>
-<div class="grilla solo-fotos cuadrado" id="galeria-gastos"></div>
-</section>
-<section id="comidas" class="capitulo">
-<div class="cabecera"><span class="numero">07</span><h2>comidas consumidas en nombre del arte</h2></div>
-<div class="grilla solo-fotos cuadrado" id="galeria-comidas"></div>
-</section>
-<section id="rio" class="capitulo">
-<div class="cabecera"><span class="numero">08</span><h2>evidencia río iv</h2></div>
-<div class="grilla solo-fotos cuadrado" id="galeria-rio"></div>
-</section>
-<section id="fotos" class="capitulo">
-<div class="cabecera"><span class="numero">09</span><h2>evidencia fotográfica y audiovisual</h2></div>
-<div class="grilla solo-fotos cuadrado" id="galeria-fotos"></div>
-</section>
-<footer class="final"><h2>eso fue todo (creemos).</h2><p><i>nos vemos en 2027.</i></p><p class="gracias">gracias por bancar a tres crotitos ♡</p><a class="enlace" href="#arriba">[ volver arriba ]</a> <a class="enlace" href="index.html">[ volver al inicio ]</a></footer>
-<div class="pie-pagina">corazón / anuario 2026 / fin del archivo ♡</div>
+
+    <!-- BARRA SUPERIOR -->
+
+    <header class="barra">
+
+        <span>C:\corazon\anuarios\2026\</span>
+
+        <a class="volver" href="index.html">
+            [ &lt; volver al inicio ]
+        </a>
+
+    </header>
+
+
+    <!-- PORTADA -->
+
+    <section class="portada" aria-labelledby="titulo">
+
+        <div class="archivo">
+            ARCHIVO ANUAL / 001 / 2026
+        </div>
+
+        <h1 id="titulo">
+            corazón 2026 <span>♡</span>
+        </h1>
+
+        <div class="sello">
+            villa maría, argentina / anuario no oficial
+        </div>
+
+    </section>
+
+
+    <!-- ÍNDICE -->
+
+    <nav class="indice" aria-label="Índice del anuario">
+
+        <a href="#bandas">01. bandas</a>
+
+        <a href="#movilidad">02. movilidad</a>
+
+        <a href="#temas">03. temas nuevos</a>
+
+        <a href="#lanzamientos">04. lanzamientos</a>
+
+        <a href="#lugares">05. lugares</a>
+
+        <a href="#gastos">06. gastos</a>
+
+        <a href="#comidas">07. comidas</a>
+
+        <a href="#rio">08. evidencia río iv</a>
+
+        <a href="#fotos">09. fotos</a>
+
+    </nav>
+
+
+    <!-- 01 BANDAS -->
+
+    <section id="bandas" class="capitulo">
+
+        <div class="cabecera">
+
+            <span class="numero">01</span>
+
+            <h2>bandas con las que compartimos</h2>
+
+        </div>
+
+        <ul class="conexiones">
+
+            <li>las maquetas</li>
+
+            <li>testi y las violentas</li>
+
+            <li>amenaza fantasma</li>
+
+            <li>martes videoclub</li>
+
+            <li>un jardín suspendido</li>
+
+            <li>panacea</li>
+
+        </ul>
+
+    </section>
+
+
+    <!-- 02 MOVILIDAD -->
+
+    <section id="movilidad" class="capitulo">
+
+        <div class="cabecera">
+
+            <span class="numero">02</span>
+
+            <h2>medios de movilidad utilizados</h2>
+
+        </div>
+
+        <div
+            class="grilla"
+            id="galeria-movilidad">
+        </div>
+
+    </section>
+
+
+    <!-- 03 TEMAS NUEVOS -->
+
+    <section id="temas" class="capitulo">
+
+        <div class="cabecera">
+
+            <span class="numero">03</span>
+
+            <h2>temas nuevos</h2>
+
+        </div>
+
+        <ol class="pistas">
+
+            <li>
+
+                <span>01.</span>
+
+                astronauta solo (en el espacio)
+
+                <audio
+                    controls
+                    preload="none"
+                    aria-label="astronauta solo (en el espacio)"
+                    src="anuario2026/temas/astronauta-solo.mp3">
+                </audio>
+
+                <small role="status" hidden></small>
+
+            </li>
+
+            <li>
+
+                <span>02.</span>
+
+                todo mal
+
+                <audio
+                    controls
+                    preload="none"
+                    aria-label="todo mal"
+                    src="anuario2026/temas/todo-mal.mp3">
+                </audio>
+
+                <small role="status" hidden></small>
+
+            </li>
+
+            <li>
+
+                <span>03.</span>
+
+                todo le aburre
+
+                <audio
+                    controls
+                    preload="none"
+                    aria-label="todo le aburre"
+                    src="anuario2026/temas/todo-le-aburre.mp3">
+                </audio>
+
+                <small role="status" hidden></small>
+
+            </li>
+
+        </ol>
+
+    </section>
+
+
+    <!-- 04 LANZAMIENTOS -->
+
+    <section id="lanzamientos" class="capitulo">
+
+        <div class="cabecera">
+
+            <span class="numero">04</span>
+
+            <h2>lanzamientos</h2>
+
+        </div>
+
+        <div
+            class="grilla cuadrado"
+            id="galeria-lanzamientos">
+        </div>
+
+    </section>
+
+
+    <!-- 05 LUGARES -->
+
+    <section id="lugares" class="capitulo">
+
+        <div class="cabecera">
+
+            <span class="numero">05</span>
+
+            <h2>lugares donde hicimos ruido</h2>
+
+        </div>
+
+        <div
+            class="grilla"
+            id="galeria-lugares">
+        </div>
+
+    </section>
+
+
+    <!-- 06 GASTOS -->
+
+    <section id="gastos" class="capitulo">
+
+        <div class="cabecera">
+
+            <span class="numero">06</span>
+
+            <h2>gastos innecesarios</h2>
+
+        </div>
+
+        <div
+            class="grilla solo-fotos cuadrado"
+            id="galeria-gastos">
+        </div>
+
+    </section>
+
+
+    <!-- 07 COMIDAS -->
+
+    <section id="comidas" class="capitulo">
+
+        <div class="cabecera">
+
+            <span class="numero">07</span>
+
+            <h2>comidas consumidas en nombre del arte</h2>
+
+        </div>
+
+        <div
+            class="grilla solo-fotos cuadrado"
+            id="galeria-comidas">
+        </div>
+
+    </section>
+
+
+    <!-- 08 EVIDENCIA RÍO IV -->
+
+    <section id="rio" class="capitulo">
+
+        <div class="cabecera">
+
+            <span class="numero">08</span>
+
+            <h2>evidencia río iv</h2>
+
+        </div>
+
+        <div
+            class="grilla solo-fotos cuadrado"
+            id="galeria-rio">
+        </div>
+
+    </section>
+
+
+    <!-- 09 EVIDENCIA FOTOGRÁFICA -->
+
+    <section id="fotos" class="capitulo">
+
+        <div class="cabecera">
+
+            <span class="numero">09</span>
+
+            <h2>evidencia fotográfica</h2>
+
+        </div>
+
+        <div
+            class="grilla solo-fotos cuadrado"
+            id="galeria-fotos">
+        </div>
+
+    </section>
+
+
+    <!-- FINAL -->
+
+    <footer class="final">
+
+        <h2>eso fue todo (creemos).</h2>
+
+        <p>
+            <i>nos vemos en 2027.</i>
+        </p>
+
+        <p class="gracias">
+            gracias por bancar a tres crotitos ♡
+        </p>
+
+        <a class="enlace" href="#arriba">
+            [ volver arriba ]
+        </a>
+
+        <a class="enlace" href="index.html">
+            [ volver al inicio ]
+        </a>
+
+    </footer>
+
+    <div class="pie-pagina">
+
+        corazón / anuario 2026 / fin del archivo ♡
+
+    </div>
+
 </main>
-<dialog id="visor" aria-labelledby="tituloVisor"><div class="barra-visor"><span id="tituloVisor">archivo fotográfico</span><button id="cerrarVisor" type="button" aria-label="Cerrar visor">X</button></div><img id="fotoVisor" alt="" hidden><video id="videoVisor" controls playsinline preload="none" hidden></video></dialog>
-<div class="cursor-corazon" id="cursorCorazon" aria-hidden="true"><svg viewBox="0 0 8 8" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" width="26" height="26"><path fill="#4b607d" d="M1 0h2v1h2V0h2v1h1v3H7v1H6v1H5v1H3V6H2V5H1V4H0V1h1z"/><path fill="#d8a1a9" d="M1 1h2v1h2V1h2v1h1v2H7v1H6v1H5v1H3V6H2V5H1V4H0V2h1z"/><rect x="1" y="2" width="1" height="1" fill="#f5edde"/></svg></div>
+
+
+<!-- VISOR DE FOTOS -->
+
+<dialog id="visor" aria-labelledby="tituloVisor">
+
+    <div class="barra-visor">
+
+        <span id="tituloVisor">
+            archivo fotográfico
+        </span>
+
+        <button
+            id="cerrarVisor"
+            type="button"
+            aria-label="Cerrar visor">
+
+            X
+
+        </button>
+
+    </div>
+
+    <img id="fotoVisor" alt="">
+
+</dialog>
+
+
 <script>
-// Dentro de anuario2026/fotos/ van juntas las fotos de Río IV y las demás fotos y videos, sin subcarpetas.
-// Para sumar material, agregá el nombre exacto en su lista.
-const carpeta = 'anuario2026/';
-const galeria = (ruta, nombres) => nombres.map(nombre => ({archivo:ruta+'/'+nombre}));
-const datos = {
- movilidad: [
-  {archivo:'movilidad/captur.jpg.jpg', titulo:'renault captur 2014'},
-  {archivo:'movilidad/lep.jpg', titulo:'buses lep', detalle:'asientos 24, 30 y 31'},
-  {archivo:'movilidad/images (1).jfif', titulo:'de mar y agua', detalle:'asiento 60'}
- ],
- lanzamientos: [
-  {archivo:'lanzamientos/portada corazón.jpg', titulo:'corazón', detalle:'corazón / single'},
-  {archivo:'lanzamientos/Portada álbum.jpg', titulo:'<3', detalle:'corazón / álbum'}
- ],
- lugares: [
-  ['casa del papu.png','casa del papu'],
-  ['chofy espacio.jfif','chofy espacio','vm'],
-  ['rock and folk.jfif','rock and folk','vm'],
-  ['salas melmac.png','salas melmac','vm'],
-  ['pezvolcan.jpg','pez volcán','cba'],
-  ['regio.webp','regio','vm']
- ].map(([nombre,titulo,detalle])=>({archivo:'lugares/'+nombre,titulo,detalle})),
- gastos:galeria('gastos',['images (1).jfif','images (3).jfif','images.jfif']),
- comidas:galeria('comidas',['comida1.jfif','comida2.jfif','comida3.jfif']),
- rio:galeria('fotos',[
-  'felipe .jpg','felipe sin tanto mvimietno.jpg','gordito primer plano.jpg','gorditos.jpg',
-  'guitarristicas guitarras bajisticas.jpg','otro angulo trinilean.jpg','otroangulo trinilean2.jpg',
-  'trinilean otro angulo con movimiento.jpg'
- ]),
- fotos:galeria('fotos',[
-  'bajas 1.jpg','chupando.jpg','feli cba borrachoi.jpeg','VID-20261010-WA0032.mp4',
-  'feli fumanchin.jpg','lean fumanchin.jpg','lean random cara.jpg','VID-20261018-WA0000.mp4',
-  'pendejos fumanchines.jpg','pez volcan.jpg','skjincare.jpg','VID-20261030-WA0096.mp4',
-  'sobreiviemntes.jpg','souvenir.jpg','tri mayo.jpg','VID-20261114-WA0095.mp4',
-  'tri producer pro.jpg','trini lean grabando visualizer.jpg','VID-20261127-WA0086.mp4'
- ])
+
+/* ==================================================
+   ARCHIVOS DEL ANUARIO
+   ================================================== */
+
+const carpeta = "anuario2026/";
+
+const galeria = (ruta, nombres) => {
+
+    return nombres.map(nombre => ({
+
+        archivo: ruta + "/" + nombre
+
+    }));
+
 };
-const visor=document.getElementById('visor');
-const foto=document.getElementById('fotoVisor');
-const video=document.getElementById('videoVisor');
-const tituloVisor=document.getElementById('tituloVisor');
+
+const datos = {
+
+    /* MOVILIDAD */
+
+    movilidad: [
+
+        {
+            archivo: "movilidad/captur.jpg.jpg",
+            titulo: "renault captur 2014"
+        },
+
+        {
+            archivo: "movilidad/lep.jpg",
+            titulo: "buses lep",
+            detalle: "asientos 24, 30 y 31"
+        },
+
+        {
+            archivo: "movilidad/images (1).jfif",
+            titulo: "de mar y agua",
+            detalle: "asiento 60"
+        }
+
+    ],
+
+    /* LANZAMIENTOS */
+
+    lanzamientos: [
+
+        {
+            archivo: "lanzamientos/portada corazón.jpg",
+            titulo: "corazón",
+            detalle: "corazón / single"
+        },
+
+        {
+            archivo: "lanzamientos/Portada álbum.jpg",
+            titulo: "<3",
+            detalle: "corazón / álbum"
+        }
+
+    ],
+
+    /* LUGARES */
+
+    lugares: [
+
+        [
+            "casa del papu.png",
+            "casa del papu"
+        ],
+
+        [
+            "chofy espacio.jfif",
+            "chofy espacio",
+            "vm"
+        ],
+
+        [
+            "rock and folk.jfif",
+            "rock and folk",
+            "vm"
+        ],
+
+        [
+            "salas melmac.png",
+            "salas melmac",
+            "vm"
+        ],
+
+        [
+            "pezvolcan.jpg",
+            "pez volcán",
+            "cba"
+        ],
+
+        [
+            "regio.webp",
+            "regio",
+            "vm"
+        ]
+
+    ].map(([nombre, titulo, detalle]) => ({
+
+        archivo: "lugares/" + nombre,
+        titulo,
+        detalle
+
+    })),
+
+    /* GASTOS */
+
+    gastos: galeria("gastos", [
+
+        "images (1).jfif",
+        "images (3).jfif",
+        "images.jfif"
+
+    ]),
+
+    /* COMIDAS */
+
+    comidas: galeria("comidas", [
+
+        "comida1.jfif",
+        "comida2.jfif",
+        "comida3.jfif"
+
+    ]),
+
+    /* EVIDENCIA RÍO IV */
+
+    rio: galeria("fotos", [
+
+        "felipe .jpg",
+        "felipe sin tanto mvimietno.jpg",
+        "gordito primer plano.jpg",
+        "gorditos.jpg",
+        "guitarristicas guitarras bajisticas.jpg",
+        "otro angulo trinilean.jpg",
+        "otroangulo trinilean2.jpg",
+        "trinilean otro angulo con movimiento.jpg"
+
+    ]),
+
+    /* EVIDENCIA FOTOGRÁFICA */
+
+    fotos: galeria("fotos", [
+
+        "bajas 1.jpg",
+        "chupando.jpg",
+        "feli cba borrachoi.jpeg",
+        "feli fumanchin.jpg",
+        "lean fumanchin.jpg",
+        "lean random cara.jpg",
+        "pendejos fumanchines.jpg",
+        "pez volcan.jpg",
+        "skjincare.jpg",
+        "sobreiviemntes.jpg",
+        "souvenir.jpg",
+        "tri mayo.jpg",
+        "tri producer pro.jpg",
+        "trini lean grabando visualizer.jpg"
+
+    ])
+
+};
+
+
+/* ==================================================
+   REPRODUCTORES DE MÚSICA
+   ================================================== */
+
+const pistas = document.querySelectorAll(".pistas audio");
+
+for (const pista of pistas) {
+
+    const aviso = pista.nextElementSibling;
+
+    pista.addEventListener("play", () => {
+
+        for (const otra of pistas) {
+
+            if (otra !== pista && !otra.paused) {
+
+                otra.pause();
+
+            }
+
+        }
+
+    });
+
+    pista.addEventListener("playing", () => {
+
+        aviso.hidden = true;
+
+    });
+
+    pista.addEventListener("error", () => {
+
+        aviso.textContent =
+            "Este tema todavía no está disponible.";
+
+        aviso.hidden = false;
+
+    });
+
+}
+
+
+/* ==================================================
+   VISOR DE FOTOGRAFÍAS
+   ================================================== */
+
+const visor = document.getElementById("visor");
+
+const foto = document.getElementById("fotoVisor");
+
+const tituloVisor =
+    document.getElementById("tituloVisor");
+
 let origen;
-function ampliar(url,texto,esVideo,boton){
- if(!visor.showModal){window.open(url,'_blank','noopener');return}
- origen=boton;
- tituloVisor.textContent=texto;
- foto.hidden=esVideo;
- video.hidden=!esVideo;
- visor.showModal();
- if(esVideo){
-  video.src=url;
-  video.play().catch(()=>{});
- }else{
-  foto.alt=texto;
-  foto.src=url;
- }
+
+function ampliar(url, texto, boton) {
+
+    if (!visor.showModal) {
+
+        window.open(url, "_blank", "noopener");
+
+        return;
+
+    }
+
+    origen = boton;
+
+    tituloVisor.textContent = texto;
+
+    foto.alt = texto;
+    foto.src = url;
+
+    visor.showModal();
+
 }
-video.addEventListener('error',()=>{
- if(visor.open && video.hasAttribute('src')) tituloVisor.textContent='No se pudo reproducir el video.';
+
+document.getElementById("cerrarVisor").onclick = () => {
+
+    visor.close();
+
+};
+
+visor.onclick = e => {
+
+    if (e.target === visor) {
+
+        visor.close();
+
+    }
+
+};
+
+visor.addEventListener("close", () => {
+
+    foto.removeAttribute("src");
+
+    origen?.focus({
+        preventScroll: true
+    });
+
 });
-document.getElementById('cerrarVisor').onclick=()=>visor.close();
-visor.onclick=e=>{if(e.target===visor)visor.close()};
-visor.addEventListener('close',()=>{
- video.pause(); video.removeAttribute('src'); video.load();
- foto.removeAttribute('src'); origen?.focus({preventScroll:true});
-});
-// Repartir filas sin dejar una foto sola al final en escritorio.
-function distribuir(destino){
- const n=destino.children.length;
- if(!n)return;
- const maximo=destino.classList.contains('solo-fotos') && n>=7 ? 4 : 3;
- const filas=Math.ceil(n/maximo);
- const base=Math.floor(n/filas);
- const primeras=(n%filas)*(base+1);
- Array.from(destino.children).forEach((f,i)=>{
-  f.style.setProperty('--ancho',String(12/(base+(i<primeras?1:0))));
- });
+
+
+/* ==================================================
+   DISTRIBUCIÓN AUTOMÁTICA DE FOTOGRAFÍAS
+   ================================================== */
+
+function distribuir(destino) {
+
+    const n = destino.children.length;
+
+    if (!n) return;
+
+    const maximo =
+        destino.classList.contains("solo-fotos")
+        && n >= 7 ? 4 : 3;
+
+    const filas = Math.ceil(n / maximo);
+
+    const base = Math.floor(n / filas);
+
+    const primeras =
+        (n % filas) * (base + 1);
+
+    Array.from(destino.children).forEach((f, i) => {
+
+        const columnas =
+            base + (i < primeras ? 1 : 0);
+
+        f.style.setProperty(
+            "--ancho",
+            String(12 / columnas)
+        );
+
+    });
+
 }
-function nodo(tipo,clase,texto){
- const el=document.createElement(tipo);
- el.className=clase;
- if(texto)el.textContent=texto;
- return el;
+
+
+/* ==================================================
+   CREACIÓN DE ELEMENTOS
+   ================================================== */
+
+function nodo(tipo, clase, texto) {
+
+    const el = document.createElement(tipo);
+
+    el.className = clase;
+
+    if (texto) {
+
+        el.textContent = texto;
+
+    }
+
+    return el;
+
 }
-for(const [clave,lista] of Object.entries(datos)){
- const destino=document.getElementById('galeria-'+clave);
- const notas=nodo('div','sin-foto');
- destino.after(notas);
- let clips=0;
- let fotos=0;
- lista.forEach(item=>{
-  const esVideo=item.archivo.endsWith('.mp4');
-  const url=carpeta+item.archivo.split('/').map(encodeURIComponent).join('/');
-  const texto=item.titulo ? [item.titulo,item.detalle].filter(Boolean).join(' — ') :
-    esVideo ? 'video '+String(++clips).padStart(2,'0') : destino.parentElement.querySelector('h2').textContent+' / '+(++fotos);
-  const ficha=nodo('figure','ficha');
-  const marco=nodo('div','marco');
-  const boton=nodo('button','imagen disponible');
-  boton.type='button';
-  boton.setAttribute('aria-label',(esVideo?'Reproducir ':'Ampliar ')+texto);
-  boton.onclick=()=>ampliar(url,texto,esVideo,boton);
-  ficha.append(marco); marco.append(boton); destino.append(ficha);
-  if(esVideo){
-    boton.classList.add('clip'); boton.textContent=texto;
-  }else{
-    const img=new Image();
-    img.alt=texto; img.decoding='async';
-    img.onerror=()=>{
-     ficha.remove();
-     if(item.titulo)notas.append(nodo('span','',texto));
-     distribuir(destino);
-     console.warn('Revisar archivo:',url);
-    };
-    boton.append(img);img.src=url;
-  }
-  if(item.titulo){
-   const pie=nodo('figcaption','pie',item.titulo);
-   if(item.detalle)pie.append(nodo('small','',item.detalle));
-   marco.append(pie);
-  }
- });
- if(clave==='lanzamientos'){
-  const misterio=nodo('figure','ficha misterio');
-  misterio.innerHTML='<div class="marco"><div class="imagen"><span class="pregunta">????</span></div><figcaption class="pie">????<small>????????</small></figcaption></div>';
-  destino.append(misterio);
- }
- distribuir(destino);
+
+
+/* ==================================================
+   CARGA OPTIMIZADA DE LAS GALERÍAS
+   ================================================== */
+
+for (const [clave, lista] of Object.entries(datos)) {
+
+    const destino =
+        document.getElementById("galeria-" + clave);
+
+    const notas = nodo("div", "sin-foto");
+
+    destino.after(notas);
+
+    let fotos = 0;
+
+    lista.forEach(item => {
+
+        const url =
+            carpeta +
+            item.archivo
+                .split("/")
+                .map(encodeURIComponent)
+                .join("/");
+
+        const texto = item.titulo
+
+            ? [item.titulo, item.detalle]
+                .filter(Boolean)
+                .join(" — ")
+
+            : destino.parentElement
+                .querySelector("h2")
+                .textContent + " / " + (++fotos);
+
+        const ficha = nodo("figure", "ficha");
+
+        const marco = nodo("div", "marco");
+
+        const boton = nodo(
+            "button",
+            "imagen disponible"
+        );
+
+        boton.type = "button";
+
+        boton.setAttribute(
+            "aria-label",
+            "Ampliar " + texto
+        );
+
+        boton.onclick = () => {
+
+            ampliar(url, texto, boton);
+
+        };
+
+        ficha.append(marco);
+
+        marco.append(boton);
+
+        destino.append(ficha);
+
+        const img = new Image();
+
+        img.alt = texto;
+
+        /* Carga progresiva para mejorar el scroll */
+
+        img.loading = "lazy";
+
+        img.decoding = "async";
+
+        img.onerror = () => {
+
+            ficha.remove();
+
+            if (item.titulo) {
+
+                notas.append(
+                    nodo("span", "", texto)
+                );
+
+            }
+
+            distribuir(destino);
+
+            console.warn(
+                "Revisar archivo:",
+                url
+            );
+
+        };
+
+        boton.append(img);
+
+        img.src = url;
+
+        if (item.titulo) {
+
+            const pie = nodo(
+                "figcaption",
+                "pie",
+                item.titulo
+            );
+
+            if (item.detalle) {
+
+                pie.append(
+                    nodo("small", "", item.detalle)
+                );
+
+            }
+
+            marco.append(pie);
+
+        }
+
+    });
+
+
+    /* TERCER LANZAMIENTO MISTERIOSO */
+
+    if (clave === "lanzamientos") {
+
+        const misterio = nodo(
+            "figure",
+            "ficha misterio"
+        );
+
+        misterio.innerHTML = `
+
+            <div class="marco">
+
+                <div class="imagen">
+
+                    <span class="pregunta">
+                        ????
+                    </span>
+
+                </div>
+
+                <figcaption class="pie">
+
+                    ????
+
+                    <small>????????</small>
+
+                </figcaption>
+
+            </div>
+
+        `;
+
+        destino.append(misterio);
+
+    }
+
+    distribuir(destino);
+
 }
-// Cursor de corazón y estela, solo para ratón o trackpad.
-if(matchMedia('(pointer: fine)').matches){
- const cursor=document.getElementById('cursorCorazon');const colores=['#d8a1a9','#879eb3','#8d9a78','#f5edde','#a6b7c7'];let ultimo=0;
- document.addEventListener('mousemove',e=>{
-  if(visor.open)return;
-  document.documentElement.classList.add('cursor-activo');cursor.style.left=e.clientX+'px';cursor.style.top=e.clientY+'px';
-  const ahora=Date.now();if(ahora-ultimo<35||matchMedia('(prefers-reduced-motion: reduce)').matches)return;ultimo=ahora;
-  const pixel=document.createElement('div');pixel.className='estela';pixel.style.left=e.clientX+'px';pixel.style.top=e.clientY+'px';pixel.style.background=colores[Math.floor(Math.random()*colores.length)];document.body.append(pixel);setTimeout(()=>pixel.remove(),700);
- });
- document.documentElement.addEventListener('mouseleave',()=>document.documentElement.classList.remove('cursor-activo'));
+
+
+/* ==================================================
+   ESTELA DEL CURSOR OPTIMIZADA
+   ================================================== */
+
+if (
+
+    matchMedia("(pointer: fine)").matches
+
+    &&
+
+    !matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches
+
+) {
+
+    const colores = [
+
+        "#d8a1a9",
+        "#879eb3",
+        "#8d9a78",
+        "#f5edde",
+        "#a6b7c7"
+
+    ];
+
+    /* Reutilizamos 10 píxeles para evitar sobrecarga */
+
+    const pixeles = Array.from(
+
+        { length: 10 },
+
+        (_, i) => {
+
+            const el = nodo("i", "estela");
+
+            el.style.background =
+                colores[i % colores.length];
+
+            el.setAttribute(
+                "aria-hidden",
+                "true"
+            );
+
+            document.body.append(el);
+
+            return el;
+
+        }
+
+    );
+
+    let pos = 0;
+
+    let ultimo = -100;
+
+    document.addEventListener(
+
+        "mousemove",
+
+        e => {
+
+            const ahora = performance.now();
+
+            if (
+
+                visor.open ||
+
+                ahora - ultimo < 60 ||
+
+                e.target.closest("audio")
+
+            ) {
+
+                return;
+
+            }
+
+            ultimo = ahora;
+
+            const el =
+                pixeles[pos++ % pixeles.length];
+
+            if (!el.animate) return;
+
+            const x = e.clientX;
+            const y = e.clientY;
+
+            el.animate(
+
+                [
+
+                    {
+                        opacity: 1,
+
+                        transform:
+                            "translate(" +
+                            x + "px," +
+                            y + "px)"
+                    },
+
+                    {
+                        opacity: 0,
+
+                        transform:
+                            "translate(" +
+                            x + "px," +
+                            (y + 12) +
+                            "px) scale(.25)"
+                    }
+
+                ],
+
+                540
+
+            );
+
+        },
+
+        { passive: true }
+
+    );
+
 }
+
 </script>
+
 </body>
-</html>
-</body>
+
 </html>
