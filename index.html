@@ -79,6 +79,7 @@ body {
         0 3px 14px rgba(75,96,125,0.18);
 
     position: relative;
+
     overflow: hidden;
 }
 
@@ -86,11 +87,14 @@ body {
     content: "";
 
     position: absolute;
+
     inset: 8px;
 
-    border: 2px solid rgba(75,96,125,0.20);
+    border:
+        2px solid rgba(75,96,125,0.20);
 
     pointer-events: none;
+
     z-index: 20;
 }
 
@@ -98,11 +102,14 @@ body {
     content: "";
 
     position: absolute;
+
     inset: 15px;
 
-    border: 1px solid rgba(216,161,169,0.22);
+    border:
+        1px solid rgba(216,161,169,0.22);
 
     pointer-events: none;
+
     z-index: 20;
 }
 
@@ -124,6 +131,7 @@ body {
         minmax(0,32%);
 
     position: relative;
+
     z-index: 1;
 }
 
@@ -143,7 +151,8 @@ body {
             rgba(234,223,206,0.55)
         );
 
-    border-right: 4px solid var(--azul-oscuro);
+    border-right:
+        4px solid var(--azul-oscuro);
 
     position: relative;
 
@@ -186,6 +195,7 @@ body {
 
 .logo {
     font-size: clamp(27px,2.1vw,35px);
+
     font-weight: bold;
 
     letter-spacing: 2px;
@@ -199,12 +209,15 @@ body {
 
 .subtitulo {
     font-size: clamp(15px,1.2vw,19px);
+
     margin-bottom: 5px;
 }
 
 .lugar {
     font-size: 14px;
+
     color: #596573;
+
     margin-bottom: 12px;
 }
 
@@ -219,7 +232,9 @@ body {
 
 .texto-info {
     font-size: 14px;
+
     line-height: 1.4;
+
     margin-bottom: 12px;
 }
 
@@ -229,6 +244,7 @@ body {
 
 .proximas-fechas {
     margin: 10px 0 13px;
+
     padding: 10px;
 
     border: 1px solid var(--azul-medio);
@@ -245,6 +261,7 @@ body {
     font-family: "Courier New", monospace;
 
     font-size: 10px;
+
     font-weight: bold;
 
     letter-spacing: 1px;
@@ -254,49 +271,26 @@ body {
 
 .fechas-titulo::after {
     content: " ♡";
+
     color: var(--rosa);
 }
 
-.fecha-dia {
-    font-family: "Courier New", monospace;
+.fecha-mensaje {
+    text-align: center;
 
-    font-size: 11px;
-    font-weight: bold;
+    font-family:
+        "Times New Roman", Times, serif;
 
-    color: var(--rosa);
+    font-size: 17px;
 
-    margin-bottom: 4px;
-}
+    font-style: italic;
 
-.fecha-evento {
     color: var(--azul-oscuro);
 
-    font-size: 12px;
-    font-weight: bold;
-
-    margin-bottom: 4px;
-}
-
-.fecha-lugar {
-    font-size: 10px;
-    line-height: 1.4;
-
-    color: #596573;
-}
-
-.fecha-bandas {
-    margin-top: 6px;
-    padding-top: 6px;
+    padding: 9px 0 7px;
 
     border-top:
-        1px dotted rgba(75,96,125,0.35);
-
-    font-family: "Courier New", monospace;
-
-    font-size: 8.5px;
-    line-height: 1.45;
-
-    color: var(--verde);
+        1px dotted rgba(75,96,125,0.30);
 }
 
 /* =========================================
@@ -330,6 +324,7 @@ body {
 
 .menu a::before {
     content: "♡ ";
+
     color: var(--rosa);
 }
 
@@ -349,6 +344,7 @@ body {
     color: #a65f71;
 
     font-family: "Courier New", monospace;
+
     font-size: 9px;
 
     text-decoration: none;
@@ -357,6 +353,7 @@ body {
 }
 
 @keyframes nuevo {
+
     0%, 80%, 100% {
         opacity: 1;
     }
@@ -364,14 +361,16 @@ body {
     85%, 95% {
         opacity: .35;
     }
+
 }
 
 /* =========================================
-   REDES
+   REDES SOCIALES
 ========================================= */
 
 .redes {
     margin-top: 10px;
+
     padding-top: 8px;
 
     border-top:
@@ -415,55 +414,6 @@ body {
 }
 
 /* =========================================
-   WEBRING
-========================================= */
-
-.webring-caja {
-    margin-top: 11px;
-    padding: 8px 7px;
-
-    border: 1px dashed var(--azul-medio);
-
-    background: rgba(245,237,222,0.45);
-
-    overflow: hidden;
-
-    position: relative;
-    z-index: 2;
-}
-
-.webring-titulo {
-    margin-bottom: 6px;
-
-    color: var(--verde);
-
-    font-family: "Courier New", monospace;
-
-    font-size: 8px;
-
-    letter-spacing: 1px;
-}
-
-.webring-titulo::after {
-    content: " ♡";
-    color: var(--rosa);
-}
-
-#musicians-ring {
-    max-width: 100%;
-    font-size: 9px;
-}
-
-#musicians-ring a {
-    color: var(--azul-oscuro);
-}
-
-#musicians-ring img {
-    max-width: 100%;
-    height: auto;
-}
-
-/* =========================================
    CONTADOR DE VISITAS
 ========================================= */
 
@@ -493,6 +443,7 @@ body {
 
 .contador-texto {
     font-size: 10px;
+
     line-height: 1.25;
 }
 
@@ -502,6 +453,7 @@ body {
     margin-top: 2px;
 
     font-size: 18px;
+
     font-weight: bold;
 
     letter-spacing: 2px;
@@ -515,6 +467,7 @@ body {
 
 .actualizacion {
     margin-top: 10px;
+
     padding-top: 7px;
 
     border-top:
@@ -529,6 +482,7 @@ body {
     margin-top: 8px;
 
     font-size: 10px;
+
     letter-spacing: 1px;
 }
 
@@ -632,6 +586,7 @@ body {
 
 .titulo-fotos::after {
     content: "  ♡";
+
     color: var(--rosa);
 }
 
@@ -669,6 +624,7 @@ body {
     display: block;
 
     object-fit: cover;
+
     object-position: center;
 }
 
@@ -680,7 +636,8 @@ body {
     box-shadow:
         0 10px 30px rgba(75,96,125,0.38);
 
-    border: 2px solid var(--azul-oscuro);
+    border:
+        2px solid var(--azul-oscuro);
 }
 
 .foto:nth-child(6n + 2) {
@@ -716,6 +673,7 @@ body {
     background: rgba(234,223,206,0.40);
 
     position: relative;
+
     overflow: hidden;
 }
 
@@ -750,6 +708,7 @@ body {
     margin: 2px 0 10px 0;
 
     font-size: 16px;
+
     font-weight: normal;
 
     letter-spacing: 1px;
@@ -760,6 +719,7 @@ body {
 .musica h2::after,
 .guestbook h2::after {
     content: "  ♡";
+
     color: var(--rosa);
 }
 
@@ -771,6 +731,7 @@ body {
     width: 100%;
 
     height: calc(100% - 30px);
+
     min-height: 150px;
 
     border: 2px solid var(--azul-medio);
@@ -794,9 +755,12 @@ body {
     top: 50%;
 
     width: 153.846%;
+
     height: 352px;
 
-    transform: translate(-50%,-50%) scale(.65);
+    transform:
+        translate(-50%,-50%) scale(.65);
+
     transform-origin: center center;
 }
 
@@ -807,6 +771,7 @@ body {
     display: block;
 
     border: 0;
+
     border-radius: 10px;
 }
 
@@ -854,7 +819,8 @@ body {
 
     background: rgba(245,237,222,0.92);
 
-    font-family: "Times New Roman", Times, serif;
+    font-family:
+        "Times New Roman", Times, serif;
 
     font-size: 12px;
 
@@ -884,7 +850,8 @@ body {
 
     color: var(--azul-oscuro);
 
-    font-family: "Times New Roman", Times, serif;
+    font-family:
+        "Times New Roman", Times, serif;
 
     font-size: 12px;
 
@@ -987,6 +954,7 @@ body {
     background: rgba(46,52,64,0.35);
 
     align-items: center;
+
     justify-content: center;
 
     padding: 20px;
@@ -1017,6 +985,7 @@ body {
     display: flex;
 
     justify-content: space-between;
+
     align-items: center;
 
     padding: 6px 8px;
@@ -1076,6 +1045,7 @@ body {
     color: var(--azul-oscuro);
 
     font-size: 19px;
+
     font-weight: bold;
 
     letter-spacing: 1px;
@@ -1106,7 +1076,8 @@ body {
 }
 
 .anuario-titulo {
-    font-family: "Times New Roman", Times, serif;
+    font-family:
+        "Times New Roman", Times, serif;
 
     font-size: 32px;
 
@@ -1295,6 +1266,7 @@ body {
     html,
     body {
         height: auto;
+
         overflow-y: auto;
     }
 
@@ -1316,6 +1288,7 @@ body {
 
     .estructura {
         display: block;
+
         height: auto;
     }
 
@@ -1335,7 +1308,8 @@ body {
     .fotos {
         min-height: auto;
 
-        grid-template-columns: repeat(2,1fr);
+        grid-template-columns:
+            repeat(2,1fr);
 
         grid-template-rows: none;
 
@@ -1371,11 +1345,13 @@ body {
 
     .guestbook {
         height: auto;
+
         min-height: 430px;
     }
 
     .guestbook-contenido {
         display: block;
+
         height: auto;
     }
 
@@ -1452,7 +1428,9 @@ body {
                 <div class="anuario-descripcion">
 
                     fotos, viajes, canciones nuevas
+
                     <br>
+
                     y otras cosas que pasaron este año.
 
                 </div>
@@ -1460,9 +1438,13 @@ body {
             </div>
 
             <div class="popup-texto">
+
                 gracias por acompañarnos este año.
+
                 <br>
+
                 los queremos mucho ♡
+
             </div>
 
             <div class="popup-botones">
@@ -1534,30 +1516,8 @@ body {
                 PRÓXIMAS FECHAS
             </div>
 
-            <div class="fecha-dia">
-                DOM 22 NOV · 19 HS
-            </div>
-
-            <div class="fecha-evento">
-                Ciclo Noise II
-            </div>
-
-            <div class="fecha-lugar">
-
-                Pez Volcán
-
-                <br>
-
-                Córdoba Capital
-
-            </div>
-
-            <div class="fecha-bandas">
-
-                con Amenaza Fantasma /
-                Las Maquetas /
-                Testi y las Violentas
-
+            <div class="fecha-mensaje">
+                nos vemos en 2027
             </div>
 
         </div>
@@ -1662,32 +1622,6 @@ body {
                 <span class="icono-red">[yt]</span>
                 youtube
             </a>
-
-        </div>
-
-
-        <!-- WEBRING -->
-
-        <div class="webring-caja">
-
-            <div class="webring-titulo">
-                MUSICIANS WEBRING
-            </div>
-
-            <div
-                id="musicians-ring"
-                style="width: fit-content"
-            >
-
-                <script
-                    src="https://lydels.neocities.org/musicianswebring/onionring-variables.js">
-                </script>
-
-                <script
-                    src="https://lydels.neocities.org/musicianswebring/onionring-widget2.js">
-                </script>
-
-            </div>
 
         </div>
 
@@ -1991,10 +1925,6 @@ body {
 </div>
 
 
-<!-- ======================================
-     JAVASCRIPT
-======================================= -->
-
 <script>
 
 /* =========================================
@@ -2021,15 +1951,12 @@ function iniciarPopupActualizacion() {
     const clavePopup =
         "corazon_anuario_2026";
 
-    /*
-        El cartel aparece una sola vez
-        durante la sesión de esta pestaña.
-    */
-
     try {
 
         if (sessionStorage.getItem(clavePopup)) {
+
             return;
+
         }
 
     } catch (error) {
@@ -2038,7 +1965,8 @@ function iniciarPopupActualizacion() {
 
     }
 
-    const focoAnterior = document.activeElement;
+    const focoAnterior =
+        document.activeElement;
 
     function cerrarActualizacion() {
 
@@ -2052,7 +1980,9 @@ function iniciarPopupActualizacion() {
         );
 
         if (focoAnterior) {
+
             focoAnterior.focus();
+
         }
 
     }
@@ -2183,18 +2113,23 @@ document.addEventListener("mousemove", evento => {
     const ahora = Date.now();
 
     if (ahora - ultimoRastro < 35) {
+
         return;
+
     }
 
     if (
         matchMedia("(prefers-reduced-motion: reduce)").matches
     ) {
+
         return;
+
     }
 
     ultimoRastro = ahora;
 
-    const pixel = document.createElement("div");
+    const pixel =
+        document.createElement("div");
 
     pixel.className = "estela-cursor";
 
@@ -2207,7 +2142,8 @@ document.addEventListener("mousemove", evento => {
     pixel.style.background =
         coloresEstela[
             Math.floor(
-                Math.random() * coloresEstela.length
+                Math.random() *
+                coloresEstela.length
             )
         ];
 
