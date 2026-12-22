@@ -2,2071 +2,1477 @@
 <html lang="es">
 
 <head>
-    <meta charset="UTF-8">
 
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
+<meta charset="UTF-8">
 
-    <title>corazón</title>
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
 
-    <link
-        rel="icon"
-        type="image/svg+xml"
-        href="favicon.svg"
-    >
+<title>corazón</title>
 
-    <style>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 
-        :root {
-            --azul-fondo: #c5d2de;
-            --azul-suave: #a6b7c7;
-            --azul-medio: #879eb3;
-            --azul-oscuro: #4b607d;
+<style>
 
-            --crema: #f5edde;
-            --beige: #eadfce;
-            --blanco: #fcfaf6;
+/* =========================================
+   COLORES
+========================================= */
 
-            --rosa: #d8a1a9;
-            --rosa-suave: #edd4d7;
+:root {
+    --azul-fondo: #c5d2de;
+    --azul-suave: #a6b7c7;
+    --azul-medio: #879eb3;
+    --azul-oscuro: #4b607d;
+    --crema: #f5edde;
+    --beige: #eadfce;
+    --blanco: #fcfaf6;
+    --rosa: #d8a1a9;
+    --rosa-suave: #edd4d7;
+    --verde: #8d9a78;
+    --texto: #2e3440;
+}
 
-            --verde: #8d9a78;
+* {
+    box-sizing: border-box;
+}
 
-            --texto: #2e3440;
+html,
+body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+}
+
+body {
+    color: var(--texto);
+
+    font-family: "Times New Roman", Times, serif;
+
+    background-color: var(--beige);
+    background-image: url("fondo-floral.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* =========================================
+   PÁGINA
+========================================= */
+
+.pagina {
+    width: calc(100vw - 30px);
+    max-width: 1500px;
+
+    height: calc(100vh - 24px);
+
+    background: rgba(234,223,206,0.96);
+
+    border: 1px solid var(--azul-medio);
+
+    box-shadow:
+        0 3px 14px rgba(75,96,125,0.18);
+
+    position: relative;
+    overflow: hidden;
+}
+
+.pagina::before {
+    content: "";
+
+    position: absolute;
+    inset: 8px;
+
+    border: 2px solid rgba(75,96,125,0.20);
+
+    pointer-events: none;
+    z-index: 20;
+}
+
+.pagina::after {
+    content: "";
+
+    position: absolute;
+    inset: 15px;
+
+    border: 1px solid rgba(216,161,169,0.22);
+
+    pointer-events: none;
+    z-index: 20;
+}
+
+/* =========================================
+   ESTRUCTURA
+========================================= */
+
+.estructura {
+    width: 100%;
+    height: 100%;
+
+    display: grid;
+
+    grid-template-columns:
+        230px minmax(0,1fr);
+
+    grid-template-rows:
+        minmax(0,68%)
+        minmax(0,32%);
+
+    position: relative;
+    z-index: 1;
+}
+
+/* =========================================
+   BARRA LATERAL
+========================================= */
+
+.sidebar {
+    grid-row: 1 / 3;
+
+    padding: 24px 18px;
+
+    background:
+        linear-gradient(
+            to bottom,
+            rgba(166,183,199,0.16),
+            rgba(234,223,206,0.55)
+        );
+
+    border-right: 4px solid var(--azul-oscuro);
+
+    position: relative;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.sidebar::-webkit-scrollbar {
+    width: 4px;
+}
+
+.sidebar::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+    background: var(--azul-suave);
+}
+
+.sidebar::after {
+    content: "";
+
+    position: absolute;
+
+    top: 16px;
+    right: 9px;
+    bottom: 16px;
+
+    width: 1px;
+
+    background:
+        repeating-linear-gradient(
+            to bottom,
+            rgba(216,161,169,0.45) 0 6px,
+            transparent 6px 12px
+        );
+
+    pointer-events: none;
+}
+
+.logo {
+    font-size: clamp(27px,2.1vw,35px);
+    font-weight: bold;
+
+    letter-spacing: 2px;
+
+    margin-bottom: 13px;
+
+    color: var(--azul-oscuro);
+
+    line-height: 1;
+}
+
+.subtitulo {
+    font-size: clamp(15px,1.2vw,19px);
+    margin-bottom: 5px;
+}
+
+.lugar {
+    font-size: 14px;
+    color: #596573;
+    margin-bottom: 12px;
+}
+
+.lineita {
+    width: 65px;
+    height: 2px;
+
+    background: var(--rosa);
+
+    margin: 11px 0 12px;
+}
+
+.texto-info {
+    font-size: 14px;
+    line-height: 1.4;
+    margin-bottom: 12px;
+}
+
+/* =========================================
+   PRÓXIMAS FECHAS
+========================================= */
+
+.proximas-fechas {
+    margin: 10px 0 13px;
+    padding: 10px;
+
+    border: 1px solid var(--azul-medio);
+
+    background: rgba(245,237,222,0.56);
+
+    box-shadow:
+        inset 0 0 0 1px rgba(216,161,169,0.18);
+}
+
+.fechas-titulo {
+    color: var(--azul-oscuro);
+
+    font-family: "Courier New", monospace;
+
+    font-size: 10px;
+    font-weight: bold;
+
+    letter-spacing: 1px;
+
+    margin-bottom: 7px;
+}
+
+.fechas-titulo::after {
+    content: " ♡";
+    color: var(--rosa);
+}
+
+.fecha-dia {
+    font-family: "Courier New", monospace;
+
+    font-size: 11px;
+    font-weight: bold;
+
+    color: var(--rosa);
+
+    margin-bottom: 4px;
+}
+
+.fecha-evento {
+    color: var(--azul-oscuro);
+
+    font-size: 12px;
+    font-weight: bold;
+
+    margin-bottom: 4px;
+}
+
+.fecha-lugar {
+    font-size: 10px;
+    line-height: 1.4;
+
+    color: #596573;
+}
+
+.fecha-bandas {
+    margin-top: 6px;
+    padding-top: 6px;
+
+    border-top:
+        1px dotted rgba(75,96,125,0.35);
+
+    font-family: "Courier New", monospace;
+
+    font-size: 8.5px;
+    line-height: 1.45;
+
+    color: var(--verde);
+}
+
+/* =========================================
+   MENÚ
+========================================= */
+
+.menu {
+    margin-top: 5px;
+
+    padding: 10px 11px 5px;
+
+    background: rgba(234,223,206,0.45);
+
+    border:
+        1px solid rgba(135,158,179,0.45);
+}
+
+.menu a {
+    display: block;
+
+    width: fit-content;
+
+    margin-bottom: 6px;
+
+    color: var(--azul-oscuro);
+
+    text-decoration: underline;
+
+    font-size: 13px;
+}
+
+.menu a::before {
+    content: "♡ ";
+    color: var(--rosa);
+}
+
+/* ACCESO AL ANUARIO */
+
+.menu .link-anuario {
+    font-weight: bold;
+}
+
+.link-anuario::after {
+    content: " nuevo!";
+
+    display: inline-block;
+
+    margin-left: 5px;
+
+    color: #a65f71;
+
+    font-family: "Courier New", monospace;
+    font-size: 9px;
+
+    text-decoration: none;
+
+    animation: nuevo 2s step-end infinite;
+}
+
+@keyframes nuevo {
+    0%, 80%, 100% {
+        opacity: 1;
+    }
+
+    85%, 95% {
+        opacity: .35;
+    }
+}
+
+/* =========================================
+   REDES
+========================================= */
+
+.redes {
+    margin-top: 10px;
+    padding-top: 8px;
+
+    border-top:
+        1px dotted rgba(75,96,125,0.35);
+}
+
+.redes-titulo {
+    font-size: 9px;
+
+    color: var(--verde);
+
+    letter-spacing: 1px;
+
+    margin-bottom: 5px;
+}
+
+.redes a {
+    display: block;
+
+    width: fit-content;
+
+    margin-bottom: 3px;
+
+    font-size: 10px;
+
+    color: var(--azul-oscuro);
+
+    text-decoration: underline;
+}
+
+.redes a:hover {
+    color: var(--rosa);
+}
+
+.icono-red {
+    display: inline-block;
+
+    width: 27px;
+
+    color: var(--rosa);
+}
+
+/* =========================================
+   WEBRING
+========================================= */
+
+.webring-caja {
+    margin-top: 11px;
+    padding: 8px 7px;
+
+    border: 1px dashed var(--azul-medio);
+
+    background: rgba(245,237,222,0.45);
+
+    overflow: hidden;
+
+    position: relative;
+    z-index: 2;
+}
+
+.webring-titulo {
+    margin-bottom: 6px;
+
+    color: var(--verde);
+
+    font-family: "Courier New", monospace;
+
+    font-size: 8px;
+
+    letter-spacing: 1px;
+}
+
+.webring-titulo::after {
+    content: " ♡";
+    color: var(--rosa);
+}
+
+#musicians-ring {
+    max-width: 100%;
+    font-size: 9px;
+}
+
+#musicians-ring a {
+    color: var(--azul-oscuro);
+}
+
+#musicians-ring img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* =========================================
+   CONTADOR DE VISITAS
+========================================= */
+
+.contador-visitas {
+    margin-top: 11px;
+
+    padding: 7px 8px;
+
+    text-align: center;
+
+    background: rgba(234,223,206,0.50);
+
+    border: 1px solid var(--azul-medio);
+
+    color: var(--azul-oscuro);
+}
+
+.contador-titulo {
+    font-size: 9px;
+
+    letter-spacing: 1px;
+
+    color: var(--rosa);
+
+    margin-bottom: 2px;
+}
+
+.contador-texto {
+    font-size: 10px;
+    line-height: 1.25;
+}
+
+.contador-numero {
+    display: inline-block;
+
+    margin-top: 2px;
+
+    font-size: 18px;
+    font-weight: bold;
+
+    letter-spacing: 2px;
+
+    color: var(--azul-oscuro);
+}
+
+/* =========================================
+   ACTUALIZACIÓN
+========================================= */
+
+.actualizacion {
+    margin-top: 10px;
+    padding-top: 7px;
+
+    border-top:
+        1px solid rgba(75,96,125,0.22);
+
+    font-size: 9px;
+
+    color: #5c6673;
+}
+
+.firma {
+    margin-top: 8px;
+
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+/* =========================================
+   EASTER EGG
+========================================= */
+
+.secreto-link {
+    color: var(--verde);
+
+    text-decoration: none;
+
+    display: inline-block;
+
+    transition:
+        color .15s ease,
+        transform .15s ease,
+        letter-spacing .15s ease;
+}
+
+.secreto-link:hover {
+    color: var(--rosa);
+
+    transform: translateX(2px);
+
+    letter-spacing: 1.5px;
+}
+
+/* =========================================
+   FOTOGRAFÍAS
+========================================= */
+
+.fotos {
+    position: relative;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(6,minmax(0,1fr));
+
+    grid-template-rows:
+        repeat(3,minmax(0,1fr));
+
+    gap: 7px;
+
+    padding: 49px 15px 13px 15px;
+
+    min-width: 0;
+    min-height: 0;
+
+    background:
+        linear-gradient(
+            to bottom,
+            rgba(166,183,199,0.09),
+            rgba(234,223,206,0.35)
+        );
+
+    border-bottom:
+        4px solid var(--azul-oscuro);
+
+    overflow: visible;
+}
+
+.fotos::before {
+    content: "";
+
+    position: absolute;
+
+    left: 20px;
+    right: 20px;
+    top: 18px;
+
+    height: 1px;
+
+    background:
+        repeating-linear-gradient(
+            to right,
+            rgba(141,154,120,0.65) 0 6px,
+            transparent 6px 12px
+        );
+}
+
+.titulo-fotos {
+    position: absolute;
+
+    top: 25px;
+    left: 24px;
+
+    font-size: 16px;
+
+    letter-spacing: 1px;
+
+    color: var(--azul-oscuro);
+
+    background: rgba(234,223,206,0.92);
+
+    padding-right: 7px;
+
+    z-index: 10;
+}
+
+.titulo-fotos::after {
+    content: "  ♡";
+    color: var(--rosa);
+}
+
+.foto {
+    position: relative;
+
+    min-width: 0;
+    min-height: 0;
+
+    width: 100%;
+    height: 100%;
+
+    padding: 3px;
+
+    background: var(--crema);
+
+    border: 2px solid var(--azul-oscuro);
+
+    box-shadow:
+        0 2px 5px rgba(75,96,125,0.13);
+
+    overflow: hidden;
+
+    transition:
+        transform .20s ease,
+        box-shadow .20s ease;
+
+    z-index: 1;
+}
+
+.foto img {
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    object-fit: cover;
+    object-position: center;
+}
+
+.foto:hover {
+    transform: scale(2);
+
+    z-index: 100;
+
+    box-shadow:
+        0 10px 30px rgba(75,96,125,0.38);
+
+    border: 2px solid var(--azul-oscuro);
+}
+
+.foto:nth-child(6n + 2) {
+    transform-origin: left center;
+}
+
+.foto:nth-child(6n + 1) {
+    transform-origin: right center;
+}
+
+/* =========================================
+   SECCIÓN INFERIOR
+========================================= */
+
+.abajo {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    min-width: 0;
+    min-height: 0;
+
+    height: 100%;
+}
+
+.musica,
+.guestbook {
+    min-width: 0;
+    min-height: 0;
+
+    padding: 24px 22px 20px;
+
+    background: rgba(234,223,206,0.40);
+
+    position: relative;
+    overflow: hidden;
+}
+
+.musica {
+    border-right:
+        4px solid var(--azul-oscuro);
+}
+
+.musica::before,
+.guestbook::before {
+    content: "";
+
+    position: absolute;
+
+    top: 11px;
+    left: 15px;
+    right: 15px;
+
+    height: 1px;
+
+    background:
+        linear-gradient(
+            to right,
+            rgba(216,161,169,0.4),
+            rgba(141,154,120,0.35),
+            rgba(216,161,169,0.4)
+        );
+}
+
+.musica h2,
+.guestbook h2 {
+    margin: 2px 0 10px 0;
+
+    font-size: 16px;
+    font-weight: normal;
+
+    letter-spacing: 1px;
+
+    color: var(--azul-oscuro);
+}
+
+.musica h2::after,
+.guestbook h2::after {
+    content: "  ♡";
+    color: var(--rosa);
+}
+
+/* =========================================
+   SPOTIFY
+========================================= */
+
+.spotify-marco {
+    width: 100%;
+
+    height: calc(100% - 30px);
+    min-height: 150px;
+
+    border: 2px solid var(--azul-medio);
+
+    background:
+        linear-gradient(
+            to bottom,
+            rgba(166,183,199,0.13),
+            rgba(245,237,222,0.52)
+        );
+
+    position: relative;
+
+    overflow: hidden;
+}
+
+.spotify-escala {
+    position: absolute;
+
+    left: 50%;
+    top: 50%;
+
+    width: 153.846%;
+    height: 352px;
+
+    transform: translate(-50%,-50%) scale(.65);
+    transform-origin: center center;
+}
+
+.spotify-escala iframe {
+    width: 100%;
+    height: 352px;
+
+    display: block;
+
+    border: 0;
+    border-radius: 10px;
+}
+
+/* =========================================
+   LIBRO DE QUEJAS
+========================================= */
+
+.guestbook-contenido {
+    height: calc(100% - 30px);
+
+    display: grid;
+
+    grid-template-columns: 43% 57%;
+
+    gap: 10px;
+
+    min-height: 0;
+}
+
+.form-queja {
+    border: 2px solid var(--azul-medio);
+
+    background: rgba(234,223,206,0.45);
+
+    padding: 10px;
+
+    min-height: 0;
+}
+
+.form-queja label {
+    display: block;
+
+    font-size: 12px;
+
+    margin-bottom: 3px;
+
+    color: var(--azul-oscuro);
+}
+
+.form-queja input,
+.form-queja textarea {
+    width: 100%;
+
+    border: 1px solid var(--azul-medio);
+
+    background: rgba(245,237,222,0.92);
+
+    font-family: "Times New Roman", Times, serif;
+
+    font-size: 12px;
+
+    color: var(--texto);
+
+    padding: 5px;
+
+    outline: none;
+}
+
+.form-queja input {
+    margin-bottom: 7px;
+}
+
+.form-queja textarea {
+    height: 55px;
+
+    resize: none;
+
+    margin-bottom: 6px;
+}
+
+.form-queja button {
+    border: 1px solid var(--azul-oscuro);
+
+    background: var(--crema);
+
+    color: var(--azul-oscuro);
+
+    font-family: "Times New Roman", Times, serif;
+
+    font-size: 12px;
+
+    padding: 5px 10px;
+}
+
+.form-queja button:hover {
+    background: var(--rosa-suave);
+}
+
+.estado {
+    font-size: 11px;
+
+    margin-top: 6px;
+
+    min-height: 14px;
+
+    color: var(--verde);
+}
+
+.lista-mensajes {
+    border: 2px solid var(--azul-medio);
+
+    background:
+        linear-gradient(
+            to bottom,
+            rgba(237,212,215,0.18),
+            rgba(234,223,206,0.40)
+        );
+
+    padding: 9px 11px;
+
+    overflow-y: auto;
+
+    min-height: 0;
+}
+
+.mensaje {
+    padding: 5px 2px 7px;
+
+    border-bottom:
+        1px dotted rgba(75,96,125,0.40);
+
+    font-size: 12px;
+}
+
+.mensaje:last-child {
+    border-bottom: none;
+}
+
+.mensaje-cabecera {
+    display: flex;
+
+    justify-content: space-between;
+
+    gap: 7px;
+
+    margin-bottom: 3px;
+}
+
+.mensaje-nombre {
+    font-weight: bold;
+
+    color: var(--azul-oscuro);
+}
+
+.mensaje-fecha {
+    color: #777;
+
+    font-size: 10px;
+
+    white-space: nowrap;
+}
+
+.mensaje-texto {
+    line-height: 1.3;
+
+    overflow-wrap: anywhere;
+}
+
+.sin-mensajes {
+    font-size: 12px;
+
+    color: #777;
+
+    font-style: italic;
+}
+
+/* =========================================
+   POP-UP ANUARIO 2026
+========================================= */
+
+.popup-overlay {
+    display: none;
+
+    position: fixed;
+
+    inset: 0;
+
+    background: rgba(46,52,64,0.35);
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    z-index: 1000000;
+}
+
+.popup-ventana {
+    width: min(430px,95vw);
+
+    max-height: 90dvh;
+
+    overflow-y: auto;
+
+    background: var(--beige);
+
+    border: 2px solid var(--azul-oscuro);
+
+    box-shadow:
+        8px 8px 0 rgba(75,96,125,0.25);
+
+    font-family: "Courier New", monospace;
+
+    position: relative;
+}
+
+.popup-barra {
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 6px 8px;
+
+    background: var(--azul-oscuro);
+
+    color: var(--crema);
+
+    font-size: 10px;
+
+    letter-spacing: 1px;
+}
+
+.popup-cerrar-x {
+    border: 1px solid var(--crema);
+
+    background: transparent;
+
+    color: var(--crema);
+
+    width: 22px;
+    height: 20px;
+
+    padding: 0;
+
+    font-family: monospace;
+
+    font-size: 12px;
+}
+
+.popup-cerrar-x:hover {
+    background: var(--rosa);
+}
+
+.popup-contenido {
+    padding: 25px;
+
+    text-align: center;
+
+    border:
+        5px double rgba(135,158,179,0.45);
+
+    margin: 7px;
+}
+
+.popup-ascii {
+    color: var(--rosa);
+
+    font-size: 10px;
+
+    margin-bottom: 12px;
+
+    overflow-wrap: anywhere;
+}
+
+.popup-titulo {
+    color: var(--azul-oscuro);
+
+    font-size: 19px;
+    font-weight: bold;
+
+    letter-spacing: 1px;
+
+    margin-bottom: 12px;
+}
+
+.popup-texto {
+    color: #596573;
+
+    font-size: 11px;
+
+    line-height: 1.7;
+
+    margin-bottom: 18px;
+}
+
+.popup-anuario {
+    background: rgba(245,237,222,0.55);
+
+    border: 1px dashed var(--azul-medio);
+
+    padding: 16px 10px;
+
+    margin: 15px 0;
+
+    text-align: center;
+}
+
+.anuario-titulo {
+    font-family: "Times New Roman", Times, serif;
+
+    font-size: 32px;
+
+    color: var(--azul-oscuro);
+
+    letter-spacing: -1px;
+
+    margin-bottom: 8px;
+}
+
+.anuario-titulo span {
+    color: var(--rosa);
+}
+
+.anuario-descripcion {
+    font-size: 10px;
+
+    line-height: 1.7;
+
+    color: #596573;
+}
+
+.popup-botones {
+    display: flex;
+
+    justify-content: center;
+
+    gap: 8px;
+
+    flex-wrap: wrap;
+}
+
+.popup-botones a,
+.popup-botones button {
+    border: 1px solid var(--azul-oscuro);
+
+    background: var(--crema);
+
+    color: var(--azul-oscuro);
+
+    font-family: "Courier New", monospace;
+
+    font-size: 10px;
+
+    padding: 7px 10px;
+
+    text-decoration: none;
+}
+
+.popup-botones a:hover,
+.popup-botones button:hover {
+    background: var(--rosa-suave);
+}
+
+.popup-version {
+    font-size: 9px;
+
+    color: #657650;
+
+    margin-top: 17px;
+}
+
+/* =========================================
+   CURSOR CORAZÓN
+========================================= */
+
+.cursor-corazon {
+    display: none;
+}
+
+@media (pointer:fine) {
+
+    body,
+    a,
+    button,
+    input,
+    textarea,
+    .foto {
+        cursor: none !important;
+    }
+
+    .cursor-corazon {
+        display: block;
+
+        position: fixed;
+
+        width: 28px;
+        height: 28px;
+
+        left: 0;
+        top: 0;
+
+        pointer-events: none;
+
+        z-index: 9999999;
+
+        transform: translate(-4px,-4px);
+
+        image-rendering: pixelated;
+    }
+
+    .cursor-corazon svg {
+        display: block;
+
+        width: 100%;
+        height: 100%;
+    }
+
+    .estela-cursor {
+        position: fixed;
+
+        width: 6px;
+        height: 6px;
+
+        pointer-events: none;
+
+        z-index: 9999998;
+
+        animation:
+            desaparecer-estela .7s linear forwards;
+    }
+
+    @keyframes desaparecer-estela {
+
+        0% {
+            opacity: .95;
         }
 
-
-        * {
-            box-sizing: border-box;
-        }
-
-
-        html,
-        body {
-            width: 100%;
-            height: 100%;
-            margin: 0;
-            overflow: hidden;
-        }
-
-
-        body {
-            color: var(--texto);
-
-            font-family:
-                "Times New Roman",
-                Times,
-                serif;
-
-            background-color:
-                var(--beige);
-
-            background-image:
-                url("fondo-floral.jpg");
-
-            background-size:
-                cover;
-
-            background-position:
-                center;
-
-            background-repeat:
-                no-repeat;
-
-            background-attachment:
-                fixed;
-
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-
-
-        /* ===================================== */
-        /* PAGINA                                */
-        /* ===================================== */
-
-        .pagina {
-            width:
-                calc(100vw - 30px);
-
-            max-width:
-                1500px;
-
-            height:
-                calc(100vh - 24px);
-
-            background:
-                rgba(234,223,206,0.96);
-
-            border:
-                1px solid
-                var(--azul-medio);
-
-            box-shadow:
-                0 3px 14px
-                rgba(75,96,125,0.18);
-
-            position: relative;
-            overflow: hidden;
-        }
-
-
-        .pagina::before {
-            content: "";
-
-            position: absolute;
-
-            inset: 8px;
-
-            border:
-                2px solid
-                rgba(75,96,125,0.20);
-
-            pointer-events: none;
-
-            z-index: 20;
-        }
-
-
-        .pagina::after {
-            content: "";
-
-            position: absolute;
-
-            inset: 15px;
-
-            border:
-                1px solid
-                rgba(216,161,169,0.22);
-
-            pointer-events: none;
-
-            z-index: 20;
-        }
-
-
-
-        /* ===================================== */
-        /* ESTRUCTURA                            */
-        /* ===================================== */
-
-        .estructura {
-            width: 100%;
-            height: 100%;
-
-            display: grid;
-
-            grid-template-columns:
-                230px minmax(0,1fr);
-
-            grid-template-rows:
-                minmax(0,68%)
-                minmax(0,32%);
-
-            position: relative;
-
-            z-index: 1;
-        }
-
-
-
-        /* ===================================== */
-        /* SIDEBAR                               */
-        /* ===================================== */
-
-        .sidebar {
-            grid-row:
-                1 / 3;
-
-            padding:
-                24px 18px;
-
-            background:
-                linear-gradient(
-                    to bottom,
-                    rgba(166,183,199,0.16),
-                    rgba(234,223,206,0.55)
-                );
-
-            border-right:
-                4px solid
-                var(--azul-oscuro);
-
-            position: relative;
-
-            overflow-y: auto;
-            overflow-x: hidden;
-        }
-
-
-        .sidebar::-webkit-scrollbar {
-            width: 4px;
-        }
-
-
-        .sidebar::-webkit-scrollbar-track {
-            background: transparent;
-        }
-
-
-        .sidebar::-webkit-scrollbar-thumb {
-            background:
-                var(--azul-suave);
-        }
-
-
-        .sidebar::after {
-            content: "";
-
-            position: absolute;
-
-            top: 16px;
-            right: 9px;
-            bottom: 16px;
-
-            width: 1px;
-
-            background:
-                repeating-linear-gradient(
-                    to bottom,
-                    rgba(216,161,169,0.45)
-                    0 6px,
-                    transparent
-                    6px 12px
-                );
-
-            pointer-events: none;
-        }
-
-
-        .logo {
-            font-size:
-                clamp(27px,2.1vw,35px);
-
-            font-weight: bold;
-
-            letter-spacing: 2px;
-
-            margin-bottom: 13px;
-
-            color:
-                var(--azul-oscuro);
-
-            line-height: 1;
-        }
-
-
-        .subtitulo {
-            font-size:
-                clamp(15px,1.2vw,19px);
-
-            margin-bottom: 5px;
-        }
-
-
-        .lugar {
-            font-size: 14px;
-
-            color:
-                #596573;
-
-            margin-bottom: 12px;
-        }
-
-
-        .lineita {
-            width: 65px;
-            height: 2px;
-
-            background:
-                var(--rosa);
-
-            margin:
-                11px 0 12px 0;
-        }
-
-
-        .texto-info {
-            font-size: 14px;
-
-            line-height: 1.4;
-
-            margin-bottom: 12px;
-        }
-
-
-
-        /* ===================================== */
-        /* PROXIMAS FECHAS                       */
-        /* ===================================== */
-
-        .proximas-fechas {
-            margin:
-                10px 0 13px;
-
-            padding:
-                10px;
-
-            border:
-                1px solid
-                var(--azul-medio);
-
-            background:
-                rgba(245,237,222,0.56);
-
-            box-shadow:
-                inset 0 0 0 1px
-                rgba(216,161,169,0.18);
-        }
-
-
-        .fechas-titulo {
-            color:
-                var(--azul-oscuro);
-
-            font-family:
-                "Courier New",
-                monospace;
-
-            font-size:
-                10px;
-
-            font-weight:
-                bold;
-
-            letter-spacing:
-                1px;
-
-            margin-bottom:
-                7px;
-        }
-
-
-        .fechas-titulo::after {
-            content:
-                " ♡";
-
-            color:
-                var(--rosa);
-        }
-
-
-        .fecha-dia {
-            font-family:
-                "Courier New",
-                monospace;
-
-            font-size:
-                11px;
-
-            font-weight:
-                bold;
-
-            color:
-                var(--rosa);
-
-            margin-bottom:
-                4px;
-        }
-
-
-        .fecha-evento {
-            color:
-                var(--azul-oscuro);
-
-            font-size:
-                12px;
-
-            font-weight:
-                bold;
-
-            margin-bottom:
-                4px;
-        }
-
-
-        .fecha-lugar {
-            font-size:
-                10px;
-
-            line-height:
-                1.4;
-
-            color:
-                #596573;
-        }
-
-
-        .fecha-bandas {
-            margin-top:
-                6px;
-
-            padding-top:
-                6px;
-
-            border-top:
-                1px dotted
-                rgba(75,96,125,0.35);
-
-            font-family:
-                "Courier New",
-                monospace;
-
-            font-size:
-                8.5px;
-
-            line-height:
-                1.45;
-
-            color:
-                var(--verde);
-        }
-
-
-
-        /* ===================================== */
-        /* MENU                                  */
-        /* ===================================== */
-
-        .menu {
-            margin-top: 5px;
-
-            padding:
-                10px 11px 5px;
-
-            background:
-                rgba(234,223,206,0.45);
-
-            border:
-                1px solid
-                rgba(135,158,179,0.45);
-        }
-
-
-        .menu a {
-            display: block;
-
-            width:
-                fit-content;
-
-            margin-bottom:
-                6px;
-
-            color:
-                var(--azul-oscuro);
-
-            text-decoration:
-                underline;
-
-            font-size:
-                13px;
-        }
-
-
-        .menu a::before {
-            content:
-                "♡ ";
-
-            color:
-                var(--rosa);
-        }
-
-
-
-        /* ===================================== */
-        /* REDES                                 */
-        /* ===================================== */
-
-        .redes {
-            margin-top: 10px;
-
-            padding-top: 8px;
-
-            border-top:
-                1px dotted
-                rgba(75,96,125,0.35);
-        }
-
-
-        .redes-titulo {
-            font-size: 9px;
-
-            color:
-                var(--verde);
-
-            letter-spacing: 1px;
-
-            margin-bottom: 5px;
-        }
-
-
-        .redes a {
-            display: block;
-
-            width:
-                fit-content;
-
-            margin-bottom: 3px;
-
-            font-size: 10px;
-
-            color:
-                var(--azul-oscuro);
-
-            text-decoration:
-                underline;
-        }
-
-
-        .redes a:hover {
-            color:
-                var(--rosa);
-        }
-
-
-        .icono-red {
-            display: inline-block;
-
-            width: 27px;
-
-            color:
-                var(--rosa);
-        }
-
-
-
-        /* ===================================== */
-        /* WEBRING                               */
-        /* ===================================== */
-
-        .webring-caja {
-            margin-top:
-                11px;
-
-            padding:
-                8px 7px;
-
-            border:
-                1px dashed
-                var(--azul-medio);
-
-            background:
-                rgba(245,237,222,0.45);
-
-            overflow:
-                hidden;
-
-            position:
-                relative;
-
-            z-index:
-                2;
-        }
-
-
-        .webring-titulo {
-            margin-bottom:
-                6px;
-
-            color:
-                var(--verde);
-
-            font-family:
-                "Courier New",
-                monospace;
-
-            font-size:
-                8px;
-
-            letter-spacing:
-                1px;
-        }
-
-
-        .webring-titulo::after {
-            content:
-                " ♡";
-
-            color:
-                var(--rosa);
-        }
-
-
-        #musicians-ring {
-            max-width:
-                100%;
-
-            font-size:
-                9px;
-        }
-
-
-        #musicians-ring a {
-            color:
-                var(--azul-oscuro);
-        }
-
-
-        #musicians-ring img {
-            max-width:
-                100%;
-            height:
-                auto;
-        }
-
-
-
-        /* ===================================== */
-        /* CONTADOR                              */
-        /* ===================================== */
-
-        .contador-visitas {
-            margin-top:
-                11px;
-
-            padding:
-                7px 8px;
-
-            text-align:
-                center;
-
-            background:
-                rgba(234,223,206,0.50);
-
-            border:
-                1px solid
-                var(--azul-medio);
-
-            color:
-                var(--azul-oscuro);
-        }
-
-
-        .contador-titulo {
-            font-size:
-                9px;
-
-            letter-spacing:
-                1px;
-
-            color:
-                var(--rosa);
-
-            margin-bottom:
-                2px;
-        }
-
-
-        .contador-texto {
-            font-size:
-                10px;
-
-            line-height:
-                1.25;
-        }
-
-
-        .contador-numero {
-            display:
-                inline-block;
-
-            margin-top:
-                2px;
-
-            font-size:
-                18px;
-
-            font-weight:
-                bold;
-
-            letter-spacing:
-                2px;
-
-            color:
-                var(--azul-oscuro);
-        }
-
-
-
-        /* ===================================== */
-        /* ACTUALIZACION                         */
-        /* ===================================== */
-
-        .actualizacion {
-            margin-top:
-                10px;
-
-            padding-top:
-                7px;
-
-            border-top:
-                1px solid
-                rgba(75,96,125,0.22);
-
-            font-size:
-                9px;
-
-            color:
-                #5c6673;
-        }
-
-
-        .firma {
-            margin-top:
-                8px;
-
-            font-size:
-                10px;
-
-            letter-spacing:
-                1px;
-        }
-
-
-
-        /* ===================================== */
-        /* EASTER EGG                            */
-        /* ===================================== */
-
-        .secreto-link {
-            color:
-                var(--verde);
-
-            text-decoration:
-                none;
-
-            display:
-                inline-block;
-
-            transition:
-                color .15s ease,
-                transform .15s ease,
-                letter-spacing .15s ease;
-        }
-
-
-        .secreto-link:hover {
-            color:
-                var(--rosa);
+        100% {
+            opacity: 0;
 
             transform:
-                translateX(2px);
-
-            letter-spacing:
-                1.5px;
+                translateY(12px) scale(.3);
         }
 
+    }
 
+}
 
-        /* ===================================== */
-        /* FOTOS                                 */
-        /* ===================================== */
+@media (prefers-reduced-motion:reduce) {
 
-        .fotos {
-            position:
-                relative;
+    .link-anuario::after {
+        animation: none;
+    }
 
-            display:
-                grid;
+    .estela-cursor {
+        display: none;
+    }
 
-            grid-template-columns:
-                repeat(6,minmax(0,1fr));
+}
 
-            grid-template-rows:
-                repeat(3,minmax(0,1fr));
+/* =========================================
+   TABLETS
+========================================= */
 
-            gap:
-                7px;
+@media (max-width:900px) {
 
-            padding:
-                49px 15px 13px 15px;
+    .estructura {
+        grid-template-columns:
+            190px minmax(0,1fr);
+    }
 
-            min-width:
-                0;
+    .sidebar {
+        padding: 20px 13px;
+    }
 
-            min-height:
-                0;
+    .fotos {
+        gap: 5px;
 
-            background:
-                linear-gradient(
-                    to bottom,
-                    rgba(166,183,199,0.09),
-                    rgba(234,223,206,0.35)
-                );
+        padding: 46px 10px 10px;
+    }
 
-            border-bottom:
-                4px solid
-                var(--azul-oscuro);
+    .musica,
+    .guestbook {
+        padding: 18px 14px 12px;
+    }
 
-            overflow:
-                visible;
-        }
+}
 
+/* =========================================
+   CELULARES
+========================================= */
 
-        .fotos::before {
-            content: "";
+@media (max-width:650px) {
 
-            position:
-                absolute;
+    html,
+    body {
+        height: auto;
+        overflow-y: auto;
+    }
 
-            left:
-                20px;
+    body {
+        display: block;
 
-            right:
-                20px;
+        background-size: auto 100%;
+    }
 
-            top:
-                18px;
+    .pagina {
+        width: 96%;
 
-            height:
-                1px;
+        height: auto;
 
-            background:
-                repeating-linear-gradient(
-                    to right,
-                    rgba(141,154,120,0.65)
-                    0 6px,
-                    transparent
-                    6px 12px
-                );
-        }
+        margin: 10px auto;
 
+        overflow: hidden;
+    }
 
-        .titulo-fotos {
-            position:
-                absolute;
+    .estructura {
+        display: block;
+        height: auto;
+    }
 
-            top:
-                25px;
+    .sidebar {
+        border-right: none;
 
-            left:
-                24px;
+        border-bottom:
+            4px solid var(--azul-oscuro);
 
-            font-size:
-                16px;
+        overflow: visible;
+    }
 
-            letter-spacing:
-                1px;
+    .sidebar::after {
+        display: none;
+    }
 
-            color:
-                var(--azul-oscuro);
+    .fotos {
+        min-height: auto;
 
-            background:
-                rgba(234,223,206,0.92);
+        grid-template-columns: repeat(2,1fr);
 
-            padding-right:
-                7px;
+        grid-template-rows: none;
 
-            z-index:
-                10;
-        }
+        padding: 52px 10px 12px;
 
+        overflow: hidden;
+    }
 
-        .titulo-fotos::after {
-            content:
-                "  ♡";
+    .foto {
+        aspect-ratio: 1 / 1;
+    }
 
-            color:
-                var(--rosa);
-        }
+    .foto:hover {
+        transform: scale(1.05);
+    }
 
+    .abajo {
+        display: block;
+    }
 
-        .foto {
-            position:
-                relative;
+    .musica {
+        border-right: none;
 
-            min-width:
-                0;
+        border-bottom:
+            4px solid var(--azul-oscuro);
 
-            min-height:
-                0;
+        height: 310px;
+    }
 
-            width:
-                100%;
+    .spotify-marco {
+        height: 250px;
+    }
 
-            height:
-                100%;
+    .guestbook {
+        height: auto;
+        min-height: 430px;
+    }
 
-            padding:
-                3px;
+    .guestbook-contenido {
+        display: block;
+        height: auto;
+    }
 
-            background:
-                var(--crema);
+    .form-queja {
+        margin-bottom: 10px;
+    }
 
-            border:
-                2px solid
-                var(--azul-oscuro);
+    .lista-mensajes {
+        height: 220px;
+    }
 
-            box-shadow:
-                0 2px 5px
-                rgba(75,96,125,0.13);
+    .popup-contenido {
+        padding: 18px;
+    }
 
-            overflow:
-                hidden;
+}
 
-            transition:
-                transform .20s ease,
-                box-shadow .20s ease;
-
-            z-index:
-                1;
-        }
-
-
-        .foto img {
-            width:
-                100%;
-
-            height:
-                100%;
-
-            display:
-                block;
-
-            object-fit:
-                cover;
-
-            object-position:
-                center;
-        }
-
-
-        .foto:hover {
-            transform:
-                scale(2);
-
-            z-index:
-                100;
-
-            box-shadow:
-                0 10px 30px
-                rgba(75,96,125,0.38);
-
-            border:
-                2px solid
-                var(--azul-oscuro);
-        }
-
-
-        .foto:nth-child(6n + 2) {
-            transform-origin:
-                left center;
-        }
-
-
-        .foto:nth-child(6n + 1) {
-            transform-origin:
-                right center;
-        }
-
-
-
-        /* ===================================== */
-        /* ABAJO                                 */
-        /* ===================================== */
-
-        .abajo {
-            display:
-                grid;
-
-            grid-template-columns:
-                1fr 1fr;
-
-            min-width:
-                0;
-
-            min-height:
-                0;
-
-            height:
-                100%;
-        }
-
-
-        .musica,
-        .guestbook {
-            min-width:
-                0;
-
-            min-height:
-                0;
-
-            padding:
-                24px 22px 20px;
-
-            background:
-                rgba(234,223,206,0.40);
-
-            position:
-                relative;
-
-            overflow:
-                hidden;
-        }
-
-
-        .musica {
-            border-right:
-                4px solid
-                var(--azul-oscuro);
-        }
-
-
-        .musica::before,
-        .guestbook::before {
-            content: "";
-
-            position:
-                absolute;
-
-            top:
-                11px;
-
-            left:
-                15px;
-
-            right:
-                15px;
-
-            height:
-                1px;
-
-            background:
-                linear-gradient(
-                    to right,
-                    rgba(216,161,169,0.4),
-                    rgba(141,154,120,0.35),
-                    rgba(216,161,169,0.4)
-                );
-        }
-
-
-        .musica h2,
-        .guestbook h2 {
-            margin:
-                2px 0 10px 0;
-
-            font-size:
-                16px;
-
-            font-weight:
-                normal;
-
-            letter-spacing:
-                1px;
-
-            color:
-                var(--azul-oscuro);
-        }
-
-
-        .musica h2::after,
-        .guestbook h2::after {
-            content:
-                "  ♡";
-
-            color:
-                var(--rosa);
-
-            font-size:
-                14px;
-        }
-
-
-
-        /* ===================================== */
-        /* SPOTIFY RE-ESCALADO                   */
-        /* ===================================== */
-
-        .spotify-marco {
-            width:
-                100%;
-
-            height:
-                calc(100% - 30px);
-
-            min-height:
-                150px;
-
-            border:
-                2px solid
-                var(--azul-medio);
-
-            background:
-                linear-gradient(
-                    to bottom,
-                    rgba(166,183,199,0.13),
-                    rgba(245,237,222,0.52)
-                );
-
-            position:
-                relative;
-
-            overflow:
-                hidden;
-        }
-
-
-        .spotify-escala {
-            position:
-                absolute;
-
-            left:
-                50%;
-
-            top:
-                50%;
-
-            width:
-                153.846%;
-
-            height:
-                352px;
-
-            transform:
-                translate(-50%,-50%)
-                scale(.65);
-
-            transform-origin:
-                center center;
-        }
-
-
-        .spotify-escala iframe {
-            width:
-                100%;
-
-            height:
-                352px;
-
-            display:
-                block;
-
-            border:
-                0;
-
-            border-radius:
-                10px;
-        }
-
-
-
-        /* ===================================== */
-        /* GUESTBOOK                             */
-        /* ===================================== */
-
-        .guestbook-contenido {
-            height:
-                calc(100% - 30px);
-
-            display:
-                grid;
-
-            grid-template-columns:
-                43% 57%;
-
-            gap:
-                10px;
-
-            min-height:
-                0;
-        }
-
-
-        .form-queja {
-            border:
-                2px solid
-                var(--azul-medio);
-
-            background:
-                rgba(234,223,206,0.45);
-
-            padding:
-                10px;
-
-            min-height:
-                0;
-        }
-
-
-        .form-queja label {
-            display:
-                block;
-
-            font-size:
-                12px;
-
-            margin-bottom:
-                3px;
-
-            color:
-                var(--azul-oscuro);
-        }
-
-
-        .form-queja input,
-        .form-queja textarea {
-            width:
-                100%;
-
-            border:
-                1px solid
-                var(--azul-medio);
-
-            background:
-                rgba(245,237,222,0.92);
-
-            font-family:
-                "Times New Roman",
-                Times,
-                serif;
-
-            font-size:
-                12px;
-
-            color:
-                var(--texto);
-
-            padding:
-                5px;
-
-            outline:
-                none;
-        }
-
-
-        .form-queja input {
-            margin-bottom:
-                7px;
-        }
-
-
-        .form-queja textarea {
-            height:
-                55px;
-
-            resize:
-                none;
-
-            margin-bottom:
-                6px;
-        }
-
-
-        .form-queja button {
-            border:
-                1px solid
-                var(--azul-oscuro);
-
-            background:
-                var(--crema);
-
-            color:
-                var(--azul-oscuro);
-
-            font-family:
-                "Times New Roman",
-                Times,
-                serif;
-
-            font-size:
-                12px;
-
-            padding:
-                5px 10px;
-        }
-
-
-        .form-queja button:hover {
-            background:
-                var(--rosa-suave);
-        }
-
-
-        .estado {
-            font-size:
-                11px;
-
-            margin-top:
-                6px;
-
-            min-height:
-                14px;
-
-            color:
-                var(--verde);
-        }
-
-
-
-        /* ===================================== */
-        /* MENSAJES                              */
-        /* ===================================== */
-
-        .lista-mensajes {
-            border:
-                2px solid
-                var(--azul-medio);
-
-            background:
-                linear-gradient(
-                    to bottom,
-                    rgba(237,212,215,0.18),
-                    rgba(234,223,206,0.40)
-                );
-
-            padding:
-                9px 11px;
-
-            overflow-y:
-                auto;
-
-            min-height:
-                0;
-        }
-
-
-        .mensaje {
-            padding:
-                5px 2px 7px;
-
-            border-bottom:
-                1px dotted
-                rgba(75,96,125,0.40);
-
-            font-size:
-                12px;
-        }
-
-
-        .mensaje:last-child {
-            border-bottom:
-                none;
-        }
-
-
-        .mensaje-cabecera {
-            display:
-                flex;
-
-            justify-content:
-                space-between;
-
-            gap:
-                7px;
-
-            margin-bottom:
-                3px;
-        }
-
-
-        .mensaje-nombre {
-            font-weight:
-                bold;
-
-            color:
-                var(--azul-oscuro);
-        }
-
-
-        .mensaje-fecha {
-            color:
-                #777;
-
-            font-size:
-                10px;
-
-            white-space:
-                nowrap;
-        }
-
-
-        .mensaje-texto {
-            line-height:
-                1.3;
-
-            overflow-wrap:
-                anywhere;
-        }
-
-
-        .sin-mensajes {
-            font-size:
-                12px;
-
-            color:
-                #777;
-
-            font-style:
-                italic;
-        }
-
-
-
-        /* ===================================== */
-        /* POP UP                                */
-        /* ===================================== */
-
-        .popup-overlay {
-            display:
-                none;
-
-            position:
-                fixed;
-
-            inset:
-                0;
-
-            background:
-                rgba(46,52,64,0.35);
-
-            align-items:
-                center;
-
-            justify-content:
-                center;
-
-            padding:
-                20px;
-
-            z-index:
-                1000000;
-        }
-
-
-        .popup-ventana {
-            width:
-                min(430px,95vw);
-
-            background:
-                var(--beige);
-
-            border:
-                2px solid
-                var(--azul-oscuro);
-
-            box-shadow:
-                8px 8px 0
-                rgba(75,96,125,0.25);
-
-            font-family:
-                "Courier New",
-                monospace;
-
-            position:
-                relative;
-        }
-
-
-        .popup-barra {
-            display:
-                flex;
-
-            justify-content:
-                space-between;
-
-            align-items:
-                center;
-
-            padding:
-                6px 8px;
-
-            background:
-                var(--azul-oscuro);
-
-            color:
-                var(--crema);
-
-            font-size:
-                10px;
-
-            letter-spacing:
-                1px;
-        }
-
-
-        .popup-cerrar-x {
-            border:
-                1px solid
-                var(--crema);
-
-            background:
-                transparent;
-
-            color:
-                var(--crema);
-
-            width:
-                22px;
-
-            height:
-                20px;
-
-            padding:
-                0;
-
-            font-family:
-                monospace;
-
-            font-size:
-                12px;
-        }
-
-
-        .popup-contenido {
-            padding:
-                25px;
-
-            text-align:
-                center;
-
-            border:
-                5px double
-                rgba(135,158,179,0.45);
-
-            margin:
-                7px;
-        }
-
-
-        .popup-ascii {
-            color:
-                var(--rosa);
-
-            font-size:
-                10px;
-
-            margin-bottom:
-                12px;
-        }
-
-
-        .popup-titulo {
-            color:
-                var(--azul-oscuro);
-
-            font-size:
-                19px;
-
-            font-weight:
-                bold;
-
-            letter-spacing:
-                1px;
-
-            margin-bottom:
-                12px;
-        }
-
-
-        .popup-texto {
-            color:
-                #596573;
-
-            font-size:
-                11px;
-
-            line-height:
-                1.7;
-
-            margin-bottom:
-                18px;
-        }
-
-
-        .popup-novedades {
-            border:
-                1px dashed
-                var(--azul-medio);
-
-            padding:
-                10px;
-
-            margin:
-                15px 0;
-
-            text-align:
-                left;
-
-            font-size:
-                10px;
-
-            line-height:
-                1.8;
-
-            background:
-                rgba(245,237,222,0.55);
-        }
-
-
-        .popup-novedades span {
-            color:
-                var(--rosa);
-        }
-
-
-        .popup-botones {
-            display:
-                flex;
-
-            justify-content:
-                center;
-
-            gap:
-                8px;
-
-            flex-wrap:
-                wrap;
-        }
-
-
-        .popup-botones a,
-        .popup-botones button {
-            border:
-                1px solid
-                var(--azul-oscuro);
-
-            background:
-                var(--crema);
-
-            color:
-                var(--azul-oscuro);
-
-            font-family:
-                "Courier New",
-                monospace;
-
-            font-size:
-                10px;
-
-            padding:
-                7px 10px;
-
-            text-decoration:
-                none;
-        }
-
-
-        .popup-botones a:hover,
-        .popup-botones button:hover {
-            background:
-                var(--rosa-suave);
-        }
-
-
-
-        /* ===================================== */
-        /* CURSOR                                */
-        /* ===================================== */
-
-        .cursor-corazon {
-            display:
-                none;
-        }
-
-
-        @media (pointer:fine) {
-
-            body,
-            a,
-            button,
-            input,
-            textarea,
-            .foto {
-                cursor:
-                    none !important;
-            }
-
-
-            .cursor-corazon {
-                display:
-                    block;
-
-                position:
-                    fixed;
-
-                width:
-                    28px;
-
-                height:
-                    28px;
-
-                left:
-                    0;
-
-                top:
-                    0;
-
-                pointer-events:
-                    none;
-
-                z-index:
-                    9999999;
-
-                transform:
-                    translate(-4px,-4px);
-
-                image-rendering:
-                    pixelated;
-            }
-
-
-            .cursor-corazon svg {
-                display:
-                    block;
-
-                width:
-                    100%;
-
-                height:
-                    100%;
-            }
-
-
-            .estela-cursor {
-                position:
-                    fixed;
-
-                width:
-                    6px;
-
-                height:
-                    6px;
-
-                pointer-events:
-                    none;
-
-                z-index:
-                    9999998;
-
-                animation:
-                    desaparecer-estela
-                    .7s linear forwards;
-            }
-
-
-            @keyframes desaparecer-estela {
-
-                0% {
-                    opacity: .95;
-                }
-
-                100% {
-                    opacity: 0;
-
-                    transform:
-                        translateY(12px)
-                        scale(.3);
-                }
-
-            }
-
-        }
-
-
-
-        /* ===================================== */
-        /* TABLET                                */
-        /* ===================================== */
-
-        @media (max-width:900px) {
-
-            .estructura {
-                grid-template-columns:
-                    190px minmax(0,1fr);
-            }
-
-
-            .sidebar {
-                padding:
-                    20px 13px;
-            }
-
-
-            .fotos {
-                gap:
-                    5px;
-
-                padding:
-                    46px 10px 10px;
-            }
-
-
-            .musica,
-            .guestbook {
-                padding:
-                    18px 14px 12px;
-            }
-
-        }
-
-
-
-        /* ===================================== */
-        /* CELULAR                               */
-        /* ===================================== */
-
-        @media (max-width:650px) {
-
-            html,
-            body {
-                height:
-                    auto;
-
-                overflow-y:
-                    auto;
-            }
-
-
-            body {
-                display:
-                    block;
-
-                background-size:
-                    auto 100%;
-            }
-
-
-            .pagina {
-                width:
-                    96%;
-
-                height:
-                    auto;
-
-                margin:
-                    10px auto;
-
-                overflow:
-                    hidden;
-            }
-
-
-            .estructura {
-                display:
-                    block;
-
-                height:
-                    auto;
-            }
-
-
-            .sidebar {
-                border-right:
-                    none;
-
-                border-bottom:
-                    4px solid
-                    var(--azul-oscuro);
-
-                overflow:
-                    visible;
-            }
-
-
-            .sidebar::after {
-                display:
-                    none;
-            }
-
-
-            .fotos {
-                min-height:
-                    auto;
-
-                grid-template-columns:
-                    repeat(2,1fr);
-
-                grid-template-rows:
-                    none;
-
-                padding:
-                    52px 10px 12px;
-
-                overflow:
-                    hidden;
-            }
-
-
-            .foto {
-                aspect-ratio:
-                    1 / 1;
-            }
-
-
-            .foto:hover {
-                transform:
-                    scale(1.05);
-            }
-
-
-            .abajo {
-                display:
-                    block;
-            }
-
-
-            .musica {
-                border-right:
-                    none;
-
-                border-bottom:
-                    4px solid
-                    var(--azul-oscuro);
-
-                height:
-                    310px;
-            }
-
-
-            .spotify-marco {
-                height:
-                    250px;
-            }
-
-
-            .guestbook {
-                height:
-                    auto;
-
-                min-height:
-                    430px;
-            }
-
-
-            .guestbook-contenido {
-                display:
-                    block;
-
-                height:
-                    auto;
-            }
-
-
-            .form-queja {
-                margin-bottom:
-                    10px;
-            }
-
-
-            .lista-mensajes {
-                height:
-                    220px;
-            }
-
-
-            .popup-contenido {
-                padding:
-                    18px;
-            }
-
-        }
-
-    </style>
+</style>
 
 </head>
-
 
 <body>
 
 
-
-<!-- ===================================== -->
-<!-- POP UP                                -->
-<!-- ===================================== -->
+<!-- ======================================
+     POP-UP ANUARIO 2026
+======================================= -->
 
 <div
     class="popup-overlay"
     id="popupActualizacion"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="tituloPopup"
 >
 
     <div class="popup-ventana">
 
-
         <div class="popup-barra">
 
-            <span>
-                corazon.exe
-            </span>
-
+            <span>corazon.exe</span>
 
             <button
                 class="popup-cerrar-x"
                 id="cerrarPopupX"
                 type="button"
+                aria-label="Cerrar"
             >
                 X
             </button>
 
         </div>
 
-
         <div class="popup-contenido">
-
 
             <div class="popup-ascii">
                 +-------------------------------+
             </div>
 
-
-            <div class="popup-titulo">
+            <div class="popup-titulo" id="tituloPopup">
                 ¡¡NUEVA ACTUALIZACIÓN!!
             </div>
 
+            <div class="popup-texto">
+                ya está disponible nuestro anuario 2026 ♡
+            </div>
+
+            <div class="popup-anuario">
+
+                <div class="anuario-titulo">
+                    corazón 2026 <span>♡</span>
+                </div>
+
+                <div class="anuario-descripcion">
+
+                    fotos, viajes, canciones nuevas
+                    <br>
+                    y otras cosas que pasaron este año.
+
+                </div>
+
+            </div>
 
             <div class="popup-texto">
-
-                fechas, letras, música y conexiones ♡
-
+                gracias por acompañarnos este año.
                 <br>
-
-                versión 17.11.2026
-
+                los queremos mucho ♡
             </div>
-
-
-            <div class="popup-novedades">
-
-                <span>&gt;</span>
-                nueva fecha: Ciclo Noise II
-
-                <br>
-
-                <span>&gt;</span>
-                escuchanos desde Spotify
-
-                <br>
-
-                <span>&gt;</span>
-                letras completas en archivos locales
-
-                <br>
-
-                <span>&gt;</span>
-                ahora somos parte del Musicians Webring
-
-                <br>
-
-                <span>&gt;</span>
-                siguen existiendo secretos...
-
-            </div>
-
 
             <div class="popup-botones">
 
-
                 <a
-                    href="archivos-locales.html#letras"
-                    id="popupArchivos"
+                    href="anuario-2026.html"
+                    id="popupAnuario"
                 >
-                    [ ver letras ]
+                    [ ver anuario ]
                 </a>
-
 
                 <button
                     type="button"
@@ -2075,98 +1481,89 @@
                     [ cerrar ]
                 </button>
 
-
             </div>
 
+            <div class="popup-version">
+                versión 22.12.2026
+            </div>
 
         </div>
-
 
     </div>
 
 </div>
 
 
+<!-- ======================================
+     PÁGINA PRINCIPAL
+======================================= -->
 
 <div class="pagina">
 
 <div class="estructura">
 
 
-
-    <!-- ===================================== -->
-    <!-- SIDEBAR                               -->
-    <!-- ===================================== -->
+    <!-- BARRA LATERAL -->
 
     <aside class="sidebar">
-
 
         <div class="logo">
             corazón
         </div>
 
-
         <div class="subtitulo">
             banda de crotitos
         </div>
-
 
         <div class="lugar">
             villa maría, argentina
         </div>
 
-
         <div class="lineita"></div>
-
 
         <div class="texto-info">
             música, imágenes y otras cosas
         </div>
 
 
+        <!-- PRÓXIMAS FECHAS -->
 
-        <!-- PROXIMAS FECHAS -->
-
-        <div
-            class="proximas-fechas"
-            id="fechas"
-        >
-
+        <div class="proximas-fechas" id="fechas">
 
             <div class="fechas-titulo">
                 PRÓXIMAS FECHAS
             </div>
 
-
             <div class="fecha-dia">
                 DOM 22 NOV · 19 HS
             </div>
-
 
             <div class="fecha-evento">
                 Ciclo Noise II
             </div>
 
-
             <div class="fecha-lugar">
+
                 Pez Volcán
+
                 <br>
+
                 Córdoba Capital
+
             </div>
 
-
             <div class="fecha-bandas">
+
                 con Amenaza Fantasma /
                 Las Maquetas /
                 Testi y las Violentas
-            </div>
 
+            </div>
 
         </div>
 
 
-
-        <!-- MENU -->
+        <!-- MENÚ PRINCIPAL -->
 
         <div class="menu">
 
@@ -2190,6 +1587,13 @@
                 archivos locales
             </a>
 
+            <a
+                href="anuario-2026.html"
+                class="link-anuario"
+            >
+                anuario 2026
+            </a>
+
             <a href="#">
                 contacto
             </a>
@@ -2197,16 +1601,13 @@
         </div>
 
 
-
-        <!-- REDES -->
+        <!-- REDES SOCIALES -->
 
         <div class="redes">
-
 
             <div class="redes-titulo">
                 ENCONTRANOS EN:
             </div>
-
 
             <a
                 href="https://www.instagram.com/coraazonnnn/"
@@ -2217,7 +1618,6 @@
                 instagram
             </a>
 
-
             <a
                 href="https://www.tiktok.com/@coraaazoonnnn"
                 target="_blank"
@@ -2226,7 +1626,6 @@
                 <span class="icono-red">[tt]</span>
                 tiktok
             </a>
-
 
             <a
                 href="https://www.pi.fyi/u/corazonn"
@@ -2237,7 +1636,6 @@
                 pi.fyi
             </a>
 
-
             <a
                 href="https://open.spotify.com/intl-es/artist/4TPyhB6HRUXUJPpEbJ3WQL?si=DgWVspSVTqmoCS-FBnryng"
                 target="_blank"
@@ -2246,7 +1644,6 @@
                 <span class="icono-red">[sp]</span>
                 spotify
             </a>
-
 
             <a
                 href="https://music.youtube.com/watch?v=HOaiLX7lwPQ"
@@ -2257,7 +1654,6 @@
                 yt music
             </a>
 
-
             <a
                 href="https://www.youtube.com/@corazonnnnnnn"
                 target="_blank"
@@ -2267,49 +1663,42 @@
                 youtube
             </a>
 
-
         </div>
 
 
-
-        <!-- ================================= -->
-        <!-- MUSICIANS WEBRING                 -->
-        <!-- ================================= -->
+        <!-- WEBRING -->
 
         <div class="webring-caja">
-
 
             <div class="webring-titulo">
                 MUSICIANS WEBRING
             </div>
 
-
-            <div id='musicians-ring' style="width: fit-content">
-                <script
-                    type="text/javascript"
-                    src="https://lydels.neocities.org/musicianswebring/onionring-variables.js"
-                ></script>
+            <div
+                id="musicians-ring"
+                style="width: fit-content"
+            >
 
                 <script
-                    type="text/javascript"
-                    src="https://lydels.neocities.org/musicianswebring/onionring-widget2.js"
-                ></script>
+                    src="https://lydels.neocities.org/musicianswebring/onionring-variables.js">
+                </script>
+
+                <script
+                    src="https://lydels.neocities.org/musicianswebring/onionring-widget2.js">
+                </script>
+
             </div>
-
 
         </div>
 
 
-
-        <!-- CONTADOR -->
+        <!-- CONTADOR DE VISITAS -->
 
         <div class="contador-visitas">
-
 
             <div class="contador-titulo">
                 ✧ FELICIDADES ✧
             </div>
-
 
             <div class="contador-texto">
 
@@ -2330,10 +1719,10 @@
 
             </div>
 
-
         </div>
 
 
+        <!-- ÚLTIMA ACTUALIZACIÓN -->
 
         <div class="actualizacion">
 
@@ -2341,10 +1730,9 @@
 
             <br>
 
-            17.11.2026
+            22.12.2026
 
         </div>
-
 
 
         <!-- EASTER EGG -->
@@ -2360,25 +1748,18 @@
 
         </div>
 
-
     </aside>
 
 
+    <!-- ======================================
+         FOTOGRAFÍAS
+    ======================================= -->
 
-    <!-- ===================================== -->
-    <!-- FOTOS                                 -->
-    <!-- ===================================== -->
-
-    <section
-        class="fotos"
-        id="fotos"
-    >
-
+    <section class="fotos" id="fotos">
 
         <div class="titulo-fotos">
             fotos
         </div>
-
 
         <div class="foto">
             <img src="fotos/fotocamarita1.JPG" alt="Corazón 1">
@@ -2452,37 +1833,25 @@
             <img src="fotos/fotocamarita18.JPG" alt="Corazón 18">
         </div>
 
-
     </section>
 
 
-
-    <!-- ===================================== -->
-    <!-- ABAJO                                 -->
-    <!-- ===================================== -->
+    <!-- ======================================
+         PARTE INFERIOR
+    ======================================= -->
 
     <section class="abajo">
 
 
-
         <!-- SPOTIFY -->
 
-        <div
-            class="musica"
-            id="musica"
-        >
+        <div class="musica" id="musica">
 
-
-            <h2>
-                escuchanos
-            </h2>
-
+            <h2>escuchanos</h2>
 
             <div class="spotify-marco">
 
-
                 <div class="spotify-escala">
-
 
                     <iframe
                         src="https://open.spotify.com/embed/artist/4TPyhB6HRUXUJPpEbJ3WQL?utm_source=generator"
@@ -2493,44 +1862,29 @@
                         title="Corazón en Spotify"
                     ></iframe>
 
-
                 </div>
 
-
             </div>
-
 
         </div>
 
 
+        <!-- LIBRO DE QUEJAS -->
 
-        <!-- GUESTBOOK -->
+        <div class="guestbook" id="guestbook">
 
-        <div
-            class="guestbook"
-            id="guestbook"
-        >
-
-
-            <h2>
-                libro de quejas
-            </h2>
-
+            <h2>libro de quejas</h2>
 
             <div class="guestbook-contenido">
-
-
 
                 <form
                     class="form-queja"
                     id="formQueja"
                 >
 
-
                     <label for="nombre">
                         nombre
                     </label>
-
 
                     <input
                         type="text"
@@ -2539,11 +1893,9 @@
                         placeholder="anónimo también vale"
                     >
 
-
                     <label for="mensaje">
                         queja / mensaje
                     </label>
-
 
                     <textarea
                         id="mensaje"
@@ -2552,7 +1904,6 @@
                         placeholder="escribí algo..."
                     ></textarea>
 
-
                     <button
                         type="submit"
                         id="botonEnviar"
@@ -2560,16 +1911,13 @@
                         dejar queja ♡
                     </button>
 
-
                     <div
                         class="estado"
                         id="estado"
+                        role="status"
                     ></div>
 
-
                 </form>
-
-
 
                 <div
                     class="lista-mensajes"
@@ -2582,29 +1930,25 @@
 
                 </div>
 
-
             </div>
-
 
         </div>
 
-
     </section>
 
-
 </div>
 
 </div>
 
 
-
-<!-- ===================================== -->
-<!-- CURSOR                                -->
-<!-- ===================================== -->
+<!-- ======================================
+     CURSOR CORAZÓN
+======================================= -->
 
 <div
     class="cursor-corazon"
     id="cursorCorazon"
+    aria-hidden="true"
 >
 
     <svg
@@ -2647,753 +1991,555 @@
 </div>
 
 
-
-<!-- ===================================== -->
-<!-- SUPABASE                              -->
-<!-- ===================================== -->
-
-<script
-    src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"
-></script>
-
-
+<!-- ======================================
+     JAVASCRIPT
+======================================= -->
 
 <script>
 
+/* =========================================
+   POP-UP DEL ANUARIO 2026
+========================================= */
 
-    const SUPABASE_URL =
-        "https://zrilfkbfamqalnhivrbi.supabase.co";
+function iniciarPopupActualizacion() {
 
+    const popup =
+        document.getElementById("popupActualizacion");
 
-    const SUPABASE_KEY =
-        "sb_publishable_mcPUeS82W0XCNciGy6KAEA_qVm7P8sG";
+    const cerrar =
+        document.getElementById("cerrarPopup");
 
+    const cerrarX =
+        document.getElementById("cerrarPopupX");
 
-    const clienteSupabase =
-        supabase.createClient(
-            SUPABASE_URL,
-            SUPABASE_KEY
-        );
+    const anuario =
+        document.getElementById("popupAnuario");
 
+    const pagina =
+        document.querySelector(".pagina");
 
+    const clavePopup =
+        "corazon_anuario_2026";
 
-    /* ===================================== */
-    /* POP UP                                */
-    /* ===================================== */
+    /*
+        El cartel aparece una sola vez
+        durante la sesión de esta pestaña.
+    */
 
-    function iniciarPopupActualizacion() {
+    try {
 
-
-        const popup =
-            document.getElementById(
-                "popupActualizacion"
-            );
-
-
-        const cerrar =
-            document.getElementById(
-                "cerrarPopup"
-            );
-
-
-        const cerrarX =
-            document.getElementById(
-                "cerrarPopupX"
-            );
-
-
-        const archivos =
-            document.getElementById(
-                "popupArchivos"
-            );
-
-
-        /*
-            v2 hace que vuelva a aparecer
-            aunque ya hayan visto la actualización
-            anterior del mismo día.
-        */
-
-        const clavePopup =
-            "corazon_popup_actualizacion_2026_11_17_v2";
-
-
-
-        if (
-            !localStorage.getItem(
-                clavePopup
-            )
-        ) {
-
-            popup.style.display =
-                "flex";
-
+        if (sessionStorage.getItem(clavePopup)) {
+            return;
         }
 
+    } catch (error) {
 
+        console.warn("Almacenamiento no disponible");
 
-        function cerrarActualizacion() {
+    }
 
-            popup.style.display =
-                "none";
+    const focoAnterior = document.activeElement;
 
+    function cerrarActualizacion() {
 
-            localStorage.setItem(
-                clavePopup,
-                "visto"
-            );
+        popup.style.display = "none";
 
-        }
+        pagina.inert = false;
 
-
-
-        cerrar.addEventListener(
-            "click",
-            cerrarActualizacion
-        );
-
-
-        cerrarX.addEventListener(
-            "click",
-            cerrarActualizacion
-        );
-
-
-        archivos.addEventListener(
-
-            "click",
-
-            () => {
-
-                localStorage.setItem(
-                    clavePopup,
-                    "visto"
-                );
-
-            }
-
-        );
-
-
-        popup.addEventListener(
-
-            "click",
-
-            evento => {
-
-                if (
-                    evento.target === popup
-                ) {
-
-                    cerrarActualizacion();
-
-                }
-
-            }
-
-        );
-
-
-        document.addEventListener(
-
+        document.removeEventListener(
             "keydown",
-
-            evento => {
-
-                if (
-                    evento.key === "Escape"
-                ) {
-
-                    cerrarActualizacion();
-
-                }
-
-            }
-
+            controlarTeclado
         );
+
+        if (focoAnterior) {
+            focoAnterior.focus();
+        }
 
     }
 
+    function controlarTeclado(evento) {
 
+        if (evento.key === "Escape") {
 
-    /* ===================================== */
-    /* CONTADOR                              */
-    /* ===================================== */
+            cerrarActualizacion();
 
-    async function actualizarContador() {
+        }
 
+        if (evento.key === "Tab") {
 
-        const elemento =
-            document.getElementById(
-                "numeroVisitas"
-            );
+            const botones = [
+                cerrarX,
+                anuario,
+                cerrar
+            ];
 
+            const posicion =
+                botones.indexOf(document.activeElement);
 
-        const ahora =
-            Date.now();
+            if (evento.shiftKey && posicion === 0) {
 
+                evento.preventDefault();
 
-        const ultimaVisita =
-            localStorage.getItem(
-                "corazon_ultima_visita"
-            );
+                cerrar.focus();
 
+            } else if (
 
-        const unDia =
-            24 * 60 * 60 * 1000;
+                !evento.shiftKey &&
+                posicion === botones.length - 1
 
+            ) {
 
+                evento.preventDefault();
 
-        if (
-            !ultimaVisita ||
-            ahora - Number(ultimaVisita) > unDia
-        ) {
-
-
-            const {
-                data,
-                error
-            } =
-                await clienteSupabase
-                    .rpc(
-                        "incrementar_visitas"
-                    );
-
-
-            if (!error) {
-
-
-                elemento.textContent =
-                    data;
-
-
-                localStorage.setItem(
-                    "corazon_ultima_visita",
-                    ahora.toString()
-                );
-
-
-                return;
+                cerrarX.focus();
 
             }
 
         }
-
-
-
-        const {
-            data,
-            error
-        } =
-            await clienteSupabase
-
-                .from("visitas")
-
-                .select("contador")
-
-                .eq("id",1)
-
-                .single();
-
-
-
-        if (error) {
-
-            elemento.textContent =
-                "?";
-
-            return;
-
-        }
-
-
-        elemento.textContent =
-            data.contador;
 
     }
 
+    cerrar.addEventListener(
+        "click",
+        cerrarActualizacion
+    );
 
+    cerrarX.addEventListener(
+        "click",
+        cerrarActualizacion
+    );
 
-    /* ===================================== */
-    /* GUESTBOOK                             */
-    /* ===================================== */
+    anuario.addEventListener(
+        "click",
+        cerrarActualizacion
+    );
 
-    const formQueja =
-        document.getElementById(
-            "formQueja"
-        );
+    popup.addEventListener("click", evento => {
 
+        if (evento.target === popup) {
 
-    const inputNombre =
-        document.getElementById(
-            "nombre"
-        );
-
-
-    const inputMensaje =
-        document.getElementById(
-            "mensaje"
-        );
-
-
-    const listaMensajes =
-        document.getElementById(
-            "listaMensajes"
-        );
-
-
-    const estado =
-        document.getElementById(
-            "estado"
-        );
-
-
-    const botonEnviar =
-        document.getElementById(
-            "botonEnviar"
-        );
-
-
-
-    async function cargarMensajes() {
-
-
-        listaMensajes.innerHTML =
-            '<div class="sin-mensajes">cargando quejas...</div>';
-
-
-
-        const {
-            data,
-            error
-        } =
-            await clienteSupabase
-
-                .from("mensajes")
-
-                .select(
-                    "id, nombre, mensaje, created_at"
-                )
-
-                .order(
-                    "created_at",
-                    {
-                        ascending:
-                            false
-                    }
-                )
-
-                .limit(50);
-
-
-
-        if (error) {
-
-
-            console.error(error);
-
-
-            listaMensajes.innerHTML =
-                '<div class="sin-mensajes">no se pudieron cargar las quejas :(</div>';
-
-
-            return;
+            cerrarActualizacion();
 
         }
 
+    });
 
+    document.addEventListener(
+        "keydown",
+        controlarTeclado
+    );
 
-        listaMensajes.innerHTML =
-            "";
+    popup.style.display = "flex";
 
+    pagina.inert = true;
 
+    anuario.focus();
 
-        if (
-            !data ||
-            data.length === 0
-        ) {
+    try {
 
-
-            listaMensajes.innerHTML =
-                '<div class="sin-mensajes">todavía nadie se quejó. sospechoso...</div>';
-
-
-            return;
-
-        }
-
-
-
-        data.forEach(
-
-            item => {
-
-
-                const bloque =
-                    document.createElement(
-                        "div"
-                    );
-
-
-                bloque.className =
-                    "mensaje";
-
-
-
-                const cabecera =
-                    document.createElement(
-                        "div"
-                    );
-
-
-                cabecera.className =
-                    "mensaje-cabecera";
-
-
-
-                const nombre =
-                    document.createElement(
-                        "span"
-                    );
-
-
-                nombre.className =
-                    "mensaje-nombre";
-
-
-                nombre.textContent =
-                    item.nombre ||
-                    "anónimo";
-
-
-
-                const fecha =
-                    document.createElement(
-                        "span"
-                    );
-
-
-                fecha.className =
-                    "mensaje-fecha";
-
-
-                const fechaReal =
-                    new Date(
-                        item.created_at
-                    );
-
-
-                fecha.textContent =
-                    fechaReal.toLocaleDateString(
-                        "es-AR",
-                        {
-                            day: "2-digit",
-                            month: "2-digit",
-                            year: "2-digit"
-                        }
-                    );
-
-
-
-                const texto =
-                    document.createElement(
-                        "div"
-                    );
-
-
-                texto.className =
-                    "mensaje-texto";
-
-
-                texto.textContent =
-                    item.mensaje;
-
-
-
-                cabecera.appendChild(
-                    nombre
-                );
-
-
-                cabecera.appendChild(
-                    fecha
-                );
-
-
-                bloque.appendChild(
-                    cabecera
-                );
-
-
-                bloque.appendChild(
-                    texto
-                );
-
-
-                listaMensajes.appendChild(
-                    bloque
-                );
-
-            }
-
+        sessionStorage.setItem(
+            clavePopup,
+            "visto"
         );
+
+    } catch (error) {
+
+        console.warn("No se pudo guardar la sesión");
 
     }
 
+}
+
+iniciarPopupActualizacion();
 
 
-    /* ===================================== */
-    /* PUBLICAR MENSAJE                      */
-    /* ===================================== */
+/* =========================================
+   CURSOR Y ESTELA
+========================================= */
 
-    formQueja.addEventListener(
+const cursorCorazon =
+    document.getElementById("cursorCorazon");
 
-        "submit",
+const coloresEstela = [
 
-        async evento => {
+    "#d8a1a9",
+    "#879eb3",
+    "#8d9a78",
+    "#f5edde",
+    "#a6b7c7"
+
+];
+
+let ultimoRastro = 0;
+
+document.addEventListener("mousemove", evento => {
+
+    cursorCorazon.style.left =
+        evento.clientX + "px";
+
+    cursorCorazon.style.top =
+        evento.clientY + "px";
+
+    const ahora = Date.now();
+
+    if (ahora - ultimoRastro < 35) {
+        return;
+    }
+
+    if (
+        matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+        return;
+    }
+
+    ultimoRastro = ahora;
+
+    const pixel = document.createElement("div");
+
+    pixel.className = "estela-cursor";
+
+    pixel.style.left =
+        evento.clientX + "px";
+
+    pixel.style.top =
+        evento.clientY + "px";
+
+    pixel.style.background =
+        coloresEstela[
+            Math.floor(
+                Math.random() * coloresEstela.length
+            )
+        ];
+
+    document.body.appendChild(pixel);
+
+    setTimeout(() => {
+
+        pixel.remove();
+
+    }, 700);
+
+});
+
+</script>
 
 
-            evento.preventDefault();
+<!-- ======================================
+     SUPABASE
+======================================= -->
 
+<script
+    src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2">
+</script>
 
-            let nombre =
-                inputNombre
-                    .value
-                    .trim();
+<script>
 
+const SUPABASE_URL =
+    "https://zrilfkbfamqalnhivrbi.supabase.co";
 
-            const mensaje =
-                inputMensaje
-                    .value
-                    .trim();
+const SUPABASE_KEY =
+    "sb_publishable_mcPUeS82W0XCNciGy6KAEA_qVm7P8sG";
 
-
-
-            if (!mensaje) {
-
-                estado.textContent =
-                    "tenés que escribir algo";
-
-                return;
-
-            }
-
-
-
-            if (!nombre) {
-
-                nombre =
-                    "anónimo";
-
-            }
-
-
-
-            botonEnviar.disabled =
-                true;
-
-
-            estado.textContent =
-                "publicando...";
-
-
-
-            const { data, error } =
-    await clienteSupabase.functions.invoke(
-        "registrar-mensaje",
-        {
-            body: {
-                nombre: nombre,
-                mensaje: mensaje
-            }
-        }
+const clienteSupabase =
+    supabase.createClient(
+        SUPABASE_URL,
+        SUPABASE_KEY
     );
 
 
+/* =========================================
+   CONTADOR DE VISITAS
+========================================= */
 
-            botonEnviar.disabled =
-                false;
+async function actualizarContador() {
+
+    const elemento =
+        document.getElementById("numeroVisitas");
+
+    const ahora = Date.now();
+
+    const ultimaVisita =
+        localStorage.getItem(
+            "corazon_ultima_visita"
+        );
+
+    const unDia =
+        24 * 60 * 60 * 1000;
+
+    if (
+
+        !ultimaVisita ||
+
+        ahora - Number(ultimaVisita) > unDia
+
+    ) {
+
+        const { data, error } =
+            await clienteSupabase.rpc(
+                "incrementar_visitas"
+            );
+
+        if (!error) {
+
+            elemento.textContent = data;
+
+            localStorage.setItem(
+                "corazon_ultima_visita",
+                ahora.toString()
+            );
+
+            return;
+
+        }
+
+    }
+
+    const { data, error } =
+        await clienteSupabase
+            .from("visitas")
+            .select("contador")
+            .eq("id", 1)
+            .single();
+
+    if (error) {
+
+        elemento.textContent = "?";
+
+        return;
+
+    }
+
+    elemento.textContent = data.contador;
+
+}
 
 
+/* =========================================
+   LIBRO DE QUEJAS
+========================================= */
+
+const formQueja =
+    document.getElementById("formQueja");
+
+const inputNombre =
+    document.getElementById("nombre");
+
+const inputMensaje =
+    document.getElementById("mensaje");
+
+const listaMensajes =
+    document.getElementById("listaMensajes");
+
+const estado =
+    document.getElementById("estado");
+
+const botonEnviar =
+    document.getElementById("botonEnviar");
+
+
+async function cargarMensajes() {
+
+    listaMensajes.innerHTML =
+        '<div class="sin-mensajes">cargando quejas...</div>';
+
+    const { data, error } =
+        await clienteSupabase
+
+            .from("mensajes")
+
+            .select(
+                "id, nombre, mensaje, created_at"
+            )
+
+            .order(
+                "created_at",
+                { ascending: false }
+            )
+
+            .limit(50);
+
+    if (error) {
+
+        console.error(error);
+
+        listaMensajes.innerHTML =
+            '<div class="sin-mensajes">no se pudieron cargar las quejas :(</div>';
+
+        return;
+
+    }
+
+    listaMensajes.innerHTML = "";
+
+    if (!data || data.length === 0) {
+
+        listaMensajes.innerHTML =
+            '<div class="sin-mensajes">todavía nadie se quejó. sospechoso...</div>';
+
+        return;
+
+    }
+
+    data.forEach(item => {
+
+        const bloque =
+            document.createElement("div");
+
+        bloque.className = "mensaje";
+
+        const cabecera =
+            document.createElement("div");
+
+        cabecera.className = "mensaje-cabecera";
+
+        const nombre =
+            document.createElement("span");
+
+        nombre.className = "mensaje-nombre";
+
+        nombre.textContent =
+            item.nombre || "anónimo";
+
+        const fecha =
+            document.createElement("span");
+
+        fecha.className = "mensaje-fecha";
+
+        const fechaReal =
+            new Date(item.created_at);
+
+        fecha.textContent =
+            fechaReal.toLocaleDateString(
+                "es-AR",
+                {
+                    day: "2-digit",
+                    month: "2-digit",
+                    year: "2-digit"
+                }
+            );
+
+        const texto =
+            document.createElement("div");
+
+        texto.className = "mensaje-texto";
+
+        texto.textContent = item.mensaje;
+
+        cabecera.appendChild(nombre);
+
+        cabecera.appendChild(fecha);
+
+        bloque.appendChild(cabecera);
+
+        bloque.appendChild(texto);
+
+        listaMensajes.appendChild(bloque);
+
+    });
+
+}
+
+
+/* =========================================
+   PUBLICAR MENSAJE
+========================================= */
+
+formQueja.addEventListener(
+
+    "submit",
+
+    async evento => {
+
+        evento.preventDefault();
+
+        let nombre =
+            inputNombre.value.trim();
+
+        const mensaje =
+            inputMensaje.value.trim();
+
+        if (!mensaje) {
+
+            estado.textContent =
+                "tenés que escribir algo";
+
+            return;
+
+        }
+
+        if (!nombre) {
+
+            nombre = "anónimo";
+
+        }
+
+        botonEnviar.disabled = true;
+
+        estado.textContent =
+            "publicando...";
+
+        try {
+
+            const { error } =
+                await clienteSupabase.functions.invoke(
+
+                    "registrar-mensaje",
+
+                    {
+                        body: {
+                            nombre: nombre,
+                            mensaje: mensaje
+                        }
+                    }
+
+                );
 
             if (error) {
 
-
-                console.error(error);
-
-
-                estado.textContent =
-                    "no se pudo publicar :(";
-
-
-                return;
+                throw error;
 
             }
 
-
-
-            inputMensaje.value =
-                "";
-
+            inputMensaje.value = "";
 
             estado.textContent =
                 "queja publicada ♡";
 
-
             await cargarMensajes();
 
+            setTimeout(() => {
 
+                estado.textContent = "";
 
-            setTimeout(
+            }, 2500);
 
-                () => {
+        } catch (error) {
 
-                    estado.textContent =
-                        "";
+            console.error(error);
 
-                },
+            estado.textContent =
+                "no se pudo publicar :(";
 
-                2500
+        } finally {
 
-            );
-
-        }
-
-    );
-
-
-
-    /* ===================================== */
-    /* CURSOR                                */
-    /* ===================================== */
-
-    const cursorCorazon =
-        document.getElementById(
-            "cursorCorazon"
-        );
-
-
-    const coloresEstela = [
-
-        "#d8a1a9",
-        "#879eb3",
-        "#8d9a78",
-        "#f5edde",
-        "#a6b7c7"
-
-    ];
-
-
-    let ultimoRastro =
-        0;
-
-
-
-    document.addEventListener(
-
-        "mousemove",
-
-        evento => {
-
-
-            cursorCorazon.style.left =
-                evento.clientX +
-                "px";
-
-
-            cursorCorazon.style.top =
-                evento.clientY +
-                "px";
-
-
-            const ahora =
-                Date.now();
-
-
-
-            if (
-                ahora -
-                ultimoRastro <
-                35
-            ) {
-
-                return;
-
-            }
-
-
-
-            ultimoRastro =
-                ahora;
-
-
-
-            const pixel =
-                document.createElement(
-                    "div"
-                );
-
-
-            pixel.className =
-                "estela-cursor";
-
-
-            pixel.style.left =
-                evento.clientX +
-                "px";
-
-
-            pixel.style.top =
-                evento.clientY +
-                "px";
-
-
-            pixel.style.background =
-                coloresEstela[
-                    Math.floor(
-                        Math.random() *
-                        coloresEstela.length
-                    )
-                ];
-
-
-            document.body.appendChild(
-                pixel
-            );
-
-
-
-            setTimeout(
-
-                () => {
-
-                    pixel.remove();
-
-                },
-
-                700
-
-            );
+            botonEnviar.disabled = false;
 
         }
 
-    );
+    }
+
+);
 
 
+/* =========================================
+   ARRANQUE
+========================================= */
 
-    /* ===================================== */
-    /* ARRANQUE                              */
-    /* ===================================== */
+actualizarContador();
 
-    iniciarPopupActualizacion();
-
-    actualizarContador();
-
-    cargarMensajes();
-
+cargarMensajes();
 
 </script>
-
 
 </body>
 
